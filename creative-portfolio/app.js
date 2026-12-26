@@ -74,14 +74,13 @@
     if (!v) return '<div class="soon"><div><b>Video coming soon</b>This project will be added here shortly.</div></div>';
     if (v.type === "youtube") return '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1" title="' + esc(title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     if (v.type === "vimeo") return '<iframe src="https://player.vimeo.com/video/' + v.id + "?autoplay=1" + (v.hash ? "&h=" + v.hash : "") + '" title="' + esc(title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-    if (v.type === "instagram") return '<iframe src="https://www.instagram.com/' + v.kind + "/" + v.id + '/embed/" title="' + esc(title) + ' on Instagram" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"allowfullscreen></iframe>';
     if (v.type === "file") return '<video src="' + esc(v.src) + '" controls playsinline autoplay muted preload="metadata"></video>';
     return '<div class="soon"><div><b>Watch on the original site</b><a class="btn btn-play" href="' + esc(v.src) + '" target="_blank" rel="noopener">Open video</a></div></div>';
   }
 
   /* ---------- Cards ---------- */
   function videoCard(item, aspect, num) {
-    var ig = /instagram\.com\//.test(item.videoUrl || "");
+    var ig = !!item.instagramUrl;
     return '<button class="card" type="button" data-kind="video" data-id="' + esc(item.id) + '" data-orient="' + (item.aspect === "9:16" ? "v" : "h") + '" aria-label="Play ' + esc(item.title) + '">' +
       frame(item, { aspect: aspect, play: true, preview: true, num: num }) +
       '<div class="meta"><div><p class="cat">' + esc(item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3>" + (item.description ? "<p>" + esc(item.description) + "</p>" : "") + '</div><span class="view">' + (ig ? "Play reel" : "View project") + "</span></div></button>";
@@ -241,15 +240,17 @@
   var modal = $("modal");
   function openVideo(item) {
     var a = item.aspect || "16:9";
-    var v = parseVideo(item.videoUrl);
     var cls = a === "9:16" || a === "4:5" ? "vid tall" : a === "1:1" ? "vid square" : "vid";
-    if (v && v.type === "instagram") cls = "vid ig" + (a === "9:16" ? " ig-v" : " ig-h");
-    $("modal-media").innerHTML = '<div class="' + cls + '">' + playerHTML(item.videoUrl, item.title) + "</div>";
+    var ig = item.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//.test(item.instagramUrl) ? item.instagramUrl : "";
+    var media = item.videoUrl ? playerHTML(item.videoUrl, item.title)
+      : ig ? '<div class="soon">' + (item.thumbnail ? '<img class="soon-bg" src="' + esc(item.thumbnail) + '" alt="">' : "") + '<div><b>' + esc(item.title) + '</b>This one plays on Instagram.<br><a class="btn btn-play" href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Watch on Instagram</a></div></div>'
+      : playerHTML("", item.title);
+    $("modal-media").innerHTML = '<div class="' + cls + '">' + media + "</div>";
     $("modal-cat").textContent = [item.category, item.subcategory].filter(Boolean).join(" / ");
     $("modal-title").textContent = item.title;
     $("modal-desc").textContent = item.description || "";
     $("modal-sw").textContent = (item.software && item.software.length) ? "Made with " + item.software.join(", ") : "";
-    if (v && v.type === "instagram") $("modal-sw").insertAdjacentHTML("beforeend", '<a class="ig-open" href="' + esc(v.src) + '" target="_blank" rel="noopener noreferrer">Open on Instagram</a>');
+    if (ig && item.videoUrl) $("modal-sw").insertAdjacentHTML("beforeend", '<a class="ig-open" href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>');
     openDialog(modal, modal.querySelector(".modal-x"));
   }
   function closeVideo() { $("modal-media").innerHTML = ""; closeDialog(modal); }

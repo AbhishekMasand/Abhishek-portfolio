@@ -265,9 +265,9 @@ body.locked{overflow:hidden}
 .modal-media{background:#000;display:flex;justify-content:center}
 .modal-media .vid{position:relative;width:100%;aspect-ratio:16/9}
 .modal-media .vid.tall{width:auto;height:min(78vh,820px);aspect-ratio:9/16}
-.modal-media .vid.ig{width:min(420px,100%);height:min(80vh,760px);aspect-ratio:auto}
-.modal-media .vid.ig-h{width:min(620px,100%);height:min(78vh,640px)}
-.modal-media .vid.ig iframe{background:#fff}
+.soon .btn{margin-top:18px}
+.soon-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:blur(2px)}
+.soon>div{position:relative}
 .ig-open{display:table;margin-top:6px;font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:2px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1px no-repeat}
 .modal-media .vid.square{width:auto;height:min(78vh,820px);aspect-ratio:1/1;max-width:100%}
 .modal-media iframe,.modal-media video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
