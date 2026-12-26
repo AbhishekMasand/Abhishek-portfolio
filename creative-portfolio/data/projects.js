@@ -55,7 +55,7 @@ window.CREATIVE_DATA = {
       "/assets/creative/clients/oreeva.svg". Leave "" to show the name in type.
   */
   clients: [
-    { id: 1, name: "Wedding Waows", category: "Weddings & Events Content Creation", instagram: "", logo: "" },
+    { id: 1, name: "Wedding Waows", category: "Weddings & Events Content Creation", instagram: "https://www.instagram.com/weddingwaaos/", logo: "" },
     { id: 2, name: "Oreeva", category: "E-commerce / Product", instagram: "https://www.instagram.com/oreeva.in/", logo: "" },
     { id: 3, name: "Soulfreeze India", category: "Food & Beverage", instagram: "https://www.instagram.com/soulfreeze_india/", logo: "" },
     { id: 4, name: "Himadvaya", category: "Travel Lifestyle", instagram: "https://www.instagram.com/himadvaya/", logo: "" },
