@@ -47,6 +47,25 @@ window.CREATIVE_DATA = {
     poster: ""       // optional still image for the hero background
   },
 
+  /*
+    SELECTED CLIENTS & COLLABORATIONS
+    - Order in the list = order on the page.
+    - instagram: full profile link, or "" to show the name without a link.
+    - logo: optional path to a logo image (SVG or transparent PNG), e.g.
+      "/assets/creative/clients/oreeva.svg". Leave "" to show the name in type.
+  */
+  clients: [
+    { id: 1, name: "Wedding Waows", category: "Weddings & Events Content Creation", instagram: "", logo: "" },
+    { id: 2, name: "Oreeva", category: "E-commerce / Product", instagram: "https://www.instagram.com/oreeva.in/", logo: "" },
+    { id: 3, name: "Soulfreeze India", category: "Food & Beverage", instagram: "https://www.instagram.com/soulfreeze_india/", logo: "" },
+    { id: 4, name: "Himadvaya", category: "Travel Lifestyle", instagram: "https://www.instagram.com/himadvaya/", logo: "" },
+    { id: 5, name: "Elbe Design Studio", category: "Interior Designer", instagram: "https://www.instagram.com/elbedesignstudio/", logo: "" },
+    { id: 6, name: "Nrityakala Studio", category: "Performing Arts", instagram: "https://www.instagram.com/nrityakala.studio/", logo: "" },
+    { id: 7, name: "Nimisha Arora", category: "Personal Brand / Dubai Influencer", instagram: "https://www.instagram.com/nimisha_arora22/", logo: "" },
+    { id: 8, name: "AdmitArc Consulting", category: "Education Consulting", instagram: "https://www.instagram.com/admitarcconsulting/", logo: "" },
+    { id: 9, name: "OMI Insights", category: "Business / Insights", instagram: "https://www.instagram.com/omi_insights/", logo: "" }
+  ],
+
   videoEditingCategories: ["Instagram Reels", "Cinematic Edits", "Promotional Videos", "Brand Videos", "Travel Videos", "Commercial Edits"],
   photographyCategories: ["Travel Photography", "Portrait Photography", "Street Photography", "Product Photography", "Creative Photography"],
   videographyCategories: ["Cinematic Shoots", "Travel Films", "Event Coverage", "Promotional Shoots", "Short Films"],

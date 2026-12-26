@@ -106,6 +106,25 @@ p{margin:0}
 .view{display:inline-flex;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--ink);border-bottom:1px solid rgba(243,235,228,.35);padding-bottom:1px}
 .card:hover .view{border-color:var(--accent);color:var(--accent)}
 
+
+/* Selected clients and collaborations: a quiet brand wall */
+.clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.clients li{display:flex;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.client{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:168px;padding:30px 56px 30px 30px;text-decoration:none;color:var(--ink);transition:background .35s ease}
+.cl-name{font-family:var(--head);font-weight:500;font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.12;letter-spacing:-.015em;opacity:.88;transition:opacity .35s ease,transform .35s ease;transform-origin:left center}
+.cl-logo{display:block;height:44px;width:auto;max-width:78%;object-fit:contain;object-position:left center;opacity:.85;filter:grayscale(1) brightness(1.6);transition:opacity .35s ease,filter .35s ease,transform .35s ease;transform-origin:left center}
+.cl-cat{font-size:.85rem;color:var(--muted);line-height:1.4;transition:color .35s ease}
+.cl-ig{position:absolute;top:26px;right:24px;width:20px;height:20px;color:var(--dim);transition:color .35s ease,transform .35s ease}
+.cl-ig svg{width:100%;height:100%}
+a.client:hover,a.client:focus-visible{background:rgba(243,235,228,.035)}
+a.client:hover .cl-name,a.client:focus-visible .cl-name{opacity:1;transform:scale(1.02)}
+a.client:hover .cl-logo,a.client:focus-visible .cl-logo{opacity:1;filter:none;transform:scale(1.02)}
+a.client:hover .cl-cat,a.client:focus-visible .cl-cat{color:var(--ink)}
+a.client:hover .cl-ig,a.client:focus-visible .cl-ig{color:var(--accent);transform:translate(1px,-1px)}
+a.client:focus-visible{outline-offset:-3px}
+@media (max-width:860px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.clients li:last-child:nth-child(odd){grid-column:1/-1}.client{min-height:150px;padding:26px 50px 26px 24px}}
+@media (max-width:480px){.client{min-height:128px;padding:20px 34px 20px 16px;gap:8px}.cl-name{font-size:1.12rem}.cl-cat{font-size:.76rem}.cl-ig{top:18px;right:12px;width:16px;height:16px}.cl-logo{height:32px}}
+
 /* Featured */
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
 .feat-grid .card:first-child{grid-column:1/-1}

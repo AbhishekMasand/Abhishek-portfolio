@@ -170,6 +170,24 @@
     }
   }
 
+  /* ---------- Selected clients ---------- */
+  var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function renderClients() {
+    var list = D.clients || [], box = $("clients-list");
+    if (!list.length) { $("clients").hidden = true; return; }
+    box.innerHTML = list.map(function (c) {
+      var url = safeUrl(c.instagram);
+      var brand = c.logo
+        ? '<img class="cl-logo" src="' + esc(c.logo) + '" alt="' + esc(c.name) + '" loading="lazy" decoding="async">'
+        : '<span class="cl-name">' + esc(c.name) + "</span>";
+      var inner = brand + '<span class="cl-cat">' + esc(c.category) + "</span>" + (url ? '<span class="cl-ig">' + IG + "</span>" : "");
+      return url
+        ? '<li><a class="client" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c.name) + ", " + esc(c.category) + ', opens Instagram in a new tab">' + inner + "</a></li>"
+        : '<li><div class="client">' + inner + "</div></li>";
+    }).join("");
+  }
+
   /* ---------- Hover previews ---------- */
   function bindPreviews() {
     if (!canHover) return;
@@ -297,6 +315,7 @@
 
   /* ---------- Go ---------- */
   renderHero();
+  renderClients();
   renderFeatured();
   filters("editing-filters", D.videoEditingCategories, renderEditing); renderEditing("All");
   filters("photo-filters", D.photographyCategories, renderPhotos); renderPhotos("All");
