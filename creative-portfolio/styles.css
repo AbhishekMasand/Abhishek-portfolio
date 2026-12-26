@@ -694,3 +694,27 @@ body.has-shotz .vf-cam{display:none}
   .tm-card:nth-child(n){margin-top:0}
   .tm-card{scroll-margin-left:var(--pad)}
 }
+
+/* my own brands (end of Clients) */
+.own{margin-top:clamp(48px,7vw,84px)}
+.own-title{margin:0 0 20px;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:500;color:var(--ink)}
+.own-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.own-card{position:relative;display:flex;align-items:center;gap:24px;height:100%;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(243,235,228,.025);color:var(--ink);text-decoration:none;transition:border-color .35s ease,background .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.own-card:hover{border-color:color-mix(in srgb,var(--hue,#ec6a2c) 55%,transparent);background:color-mix(in srgb,var(--hue,#ec6a2c) 8%,transparent);transform:translateY(-3px)}
+.own-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.own-logo{flex:none;display:grid;place-items:center;width:132px;height:132px;border-radius:14px;background:#fff;overflow:hidden}
+.own-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.own-logo-wide{width:220px;padding:0 16px}
+.own-logo-wide img{width:100%;height:auto}
+.own-logo-round{border-radius:50%}
+.own-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.own-name{font-size:1.15rem;font-weight:600}
+.own-text{font-size:.92rem;line-height:1.5;color:var(--muted)}
+.own-handle{display:inline-flex;align-items:center;gap:7px;margin-top:4px;font-size:.88rem;font-weight:600;color:var(--hue,var(--accent))}
+.own-handle svg{width:16px;height:16px;flex:none}
+.own-handle svg:last-child{width:14px;height:14px;transition:transform .35s ease}
+.own-card:hover .own-handle svg:last-child{transform:translate(2px,-2px)}
+@media (max-width:900px){.own-list{grid-template-columns:1fr}}
+@media (max-width:1180px) and (min-width:901px){.own-logo-wide{width:170px}}
+@media (max-width:560px){.own-card{flex-direction:column;align-items:flex-start;gap:16px;padding:16px}.own-logo{width:104px;height:104px}.own-logo-wide{width:100%;height:104px;padding:0 22px}.own-logo-wide img{max-width:320px}}
+@media (prefers-reduced-motion:reduce){.own-card,.own-handle svg{transition:none}.own-card:hover{transform:none}}
