@@ -3,7 +3,7 @@
   - Viewfinder HUD in the hero (REC, a running timecode of this visit, frame guides)
   - Editing timeline dock: section clips, a playhead and timecode that follow your scroll
   - Focus boxes on project thumbnails, a shutter blink when a project opens,
-    and a camera flash that Mr. Shotz uses
+    and a camera flash that Mr. Shots uses
   Plain JavaScript, no libraries. Decorative parts are hidden from screen readers;
   the timeline clips are real buttons that jump to each section.
 */
@@ -81,7 +81,7 @@
   }
   tl.innerHTML =
     '<div class="tl-head">' +
-      '<button class="tl-avatar" type="button" id="tl-avatar" hidden aria-label="Mr. Shotz, your personal cameraman"></button>' +
+      '<button class="tl-avatar" type="button" id="tl-avatar" hidden aria-label="Mr. Shots, your personal cameraman"></button>' +
       '<span class="tl-now" aria-hidden="true"><i></i>Now playing: <b>My creative journey</b></span>' +
       '<span class="tl-sec" id="tl-sec" aria-hidden="true">Opening</span>' +
       '<span class="tl-tc" id="tl-tc" aria-hidden="true">00:00:00:00</span>' +

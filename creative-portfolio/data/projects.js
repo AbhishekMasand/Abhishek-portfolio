@@ -32,6 +32,10 @@
 
 window.CREATIVE_DATA = {
 
+  // Mr. Shots: leave empty to use the code-built character. When the 3D model is ready,
+  // put it at assets/creative/mr-shots.glb and set this to "/assets/creative/mr-shots.glb".
+  mascotModel: "",
+
   profile: {
     name: "Abhishek Masand",
     email: "abhishekmasand2@gmail.com",
