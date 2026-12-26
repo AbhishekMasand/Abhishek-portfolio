@@ -84,7 +84,7 @@ window.CREATIVE_DATA = {
     { id: "ve-h01", title: "Horizontal edit 01", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
       videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DSue1PwCO_4/", thumbnail: "", previewUrl: "", software: [], description: "" },
     { id: "ve-h02", title: "Horizontal edit 02", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DWectWuEqQG/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h02.mp4", instagramUrl: "https://www.instagram.com/reel/DWectWuEqQG/", thumbnail: "/assets/creative/video-editing/h02.jpg", previewUrl: "/assets/creative/video-editing/h02-preview.mp4", software: [], description: "" },
     { id: "ve-h03", title: "Horizontal edit 03", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
       videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DKR6vd_zYYf/", thumbnail: "", previewUrl: "", software: [], description: "" },
     { id: "ve-h04", title: "Horizontal edit 04", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
