@@ -98,6 +98,8 @@
     "</div>" +
     '<div class="tl-mini" aria-hidden="true"><i id="tl-mini"></i></div>';
   document.body.appendChild(tl);
+  // lets Mr. Shots stand just above the dock, whatever its height
+  if (window.ResizeObserver) new ResizeObserver(function () { document.documentElement.style.setProperty("--tl-h", tl.offsetHeight + "px"); }).observe(tl);
 
   var clips = $$(".tl-clip", tl), ph = $("#tl-ph"), waveOn = $("#tl-wave-on"), tlTc = $("#tl-tc"), tlSec = $("#tl-sec"), mini = $("#tl-mini");
   var starts = [], activeI = -1;

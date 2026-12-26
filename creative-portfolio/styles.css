@@ -560,6 +560,17 @@ body.locked .tl{opacity:0;pointer-events:none}
 .tl-mini{display:none}
 .tl-avatar{flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(243,235,228,.18);background:#1d1612 50% 10%/230% auto no-repeat;cursor:pointer}
 @media (max-width:1023px){.tl{width:min(640px,calc(100vw - var(--pad) * 2))}}
+/* full-width glass dock (tablet and desktop) */
+@media (min-width:761px){
+  .tl{left:14px;right:14px;width:auto;bottom:12px;background:rgba(18,13,10,.34);border-color:rgba(243,235,228,.12);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+  .tl-v{background:rgba(243,235,228,.035)}
+  .tl-clip{background:color-mix(in srgb,var(--hue) 26%,transparent)}
+  .tl-clip:hover{background:color-mix(in srgb,var(--hue) 44%,transparent)}
+  .tl-clip.on{background:color-mix(in srgb,var(--hue) 70%,transparent)}
+  .tl-wave i{background:rgba(243,235,228,.16)}
+  .shotz{transition:opacity .6s ease,bottom .5s cubic-bezier(.2,.8,.2,1)}
+  body:has(.tl.show) .shotz{bottom:calc(var(--tl-h,96px) + 18px)}
+}
 @media (max-width:760px){
   .tl{left:50%;bottom:12px;width:auto;max-width:calc(100vw - 24px);translate:-50% 24px;padding:7px 14px 9px 7px;border-radius:999px}
   .tl.show{translate:-50% 0}
