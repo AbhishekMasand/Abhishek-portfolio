@@ -70,7 +70,7 @@
   new MutationObserver(function () { addFocus(document); }).observe($("main"), { childList: true, subtree: true });
 
   /* ---------- Editing timeline ---------- */
-  var NAMES = { clients: "Clients", featured: "Featured", editing: "Editing", photography: "Photography", videography: "Videography", craft: "Craft", contact: "Contact" };
+  var NAMES = { clients: "Clients", featured: "Featured", editing: "Motion & Film", photography: "Photography", videography: "Videography", testimonials: "Words Behind the Work", craft: "Craft", contact: "Contact" };
   var secs = $$("main > section").map(function (s) { return { el: s, id: s.id || "opening", name: NAMES[s.id] || "Opening" }; });
   var tl = document.createElement("nav");
   tl.className = "tl"; tl.id = "timeline"; tl.setAttribute("aria-label", "Timeline");
@@ -139,7 +139,7 @@
   Studio.section = function () { return secs[Math.max(0, activeI)].id; };
   // The Video Editing timeline reports the clip under its playhead: show it in the dock.
   document.addEventListener("cp:clip", function (e) {
-    if (secs[activeI] && secs[activeI].id === "editing") tlSec.textContent = "Editing: clip " + e.detail.n;
+    if (secs[activeI] && secs[activeI].id === "editing") tlSec.textContent = "Motion & Film: clip " + e.detail.n;
   });
 
   tl.addEventListener("click", function (e) {

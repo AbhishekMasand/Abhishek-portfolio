@@ -16,6 +16,7 @@
     editing: "Into the edit suite. This is where it all comes together.",
     photography: "Hold still… got it.",
     videography: "Rolling. Quiet on set, please.",
+    testimonials: "The best part of the job? The people behind the frames.",
     craft: "Every frame takes a bit of all of this.",
     contact: "That’s a wrap. Let’s make the next one together.",
     visitor: "Got your good side."

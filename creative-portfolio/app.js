@@ -83,7 +83,7 @@
     var ig = !!item.instagramUrl;
     return '<button class="card" type="button" data-kind="video" data-id="' + esc(item.id) + '" data-orient="' + (item.aspect === "9:16" ? "v" : "h") + '" aria-label="Play ' + esc(item.title) + '">' +
       frame(item, { aspect: aspect, play: true, preview: true, num: num }) +
-      '<div class="meta"><div><p class="cat">' + esc(item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3>" + (item.description ? "<p>" + esc(item.description) + "</p>" : "") + '</div><span class="view">' + (ig ? "Play reel" : "View project") + "</span></div></button>";
+      '<div class="meta"><div><p class="cat">' + esc((item.tags && item.tags[0]) || item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3>" + (item.description ? "<p>" + esc(item.description) + "</p>" : "") + '</div><span class="view">' + (ig ? "Play reel" : "View project") + "</span></div></button>";
   }
 
   function photoTile(item) {
@@ -150,8 +150,9 @@
     var all = (D.videoEditing || []).filter(function (i) { return i.inSection !== false; });
     var seq = {}; all.forEach(function (it, i) { seq[it.id] = i + 1; });
     var isV = function (it) { return it.aspect === "9:16"; };
-    var primary = all.filter(function (i) { return !isV(i); }).slice(0, 3).map(function (i) { return i.id; });
-    var items = pick(all, cat);
+    var hz = all.filter(function (i) { return !isV(i); });
+    var primary = (hz.some(function (i) { return i.prominent; }) ? hz.filter(function (i) { return i.prominent; }) : hz.slice(0, 3)).map(function (i) { return i.id; });
+    var items = cat === "All" ? all : all.filter(function (i) { return (i.tags || []).indexOf(cat) > -1; });
     var tracks = [
       { k: "v1", name: "V1", sub: "Primary", items: items.filter(function (i) { return !isV(i) && primary.indexOf(i.id) > -1; }) },
       { k: "v2", name: "V2", sub: "Secondary", items: items.filter(function (i) { return !isV(i) && primary.indexOf(i.id) === -1; }) },
@@ -202,6 +203,7 @@
     if (!dc.ph.offsetParent) { dc.clips.forEach(function (c) { c.classList.remove("is-live"); }); return; } // phones: no playhead
     var x0 = lane.offsetLeft, w = lane.offsetWidth, x = x0 + p * w;
     dc.ph.style.transform = "translateX(" + x.toFixed(1) + "px)";
+    dc.ph.classList.toggle("flip", x > x0 + w - 120); // keep the timecode label inside the timeline
     dc.ph.querySelector("i").textContent = tcode(p * DC_RUNTIME);
     dc.wave.style.setProperty("--p", (p * 100).toFixed(2) + "%");
     var live = [], lead = null, best = 1e9;
@@ -267,6 +269,67 @@
       box.insertBefore(v, box.querySelector(".grain"));
       v.play && v.play().catch(function () {});
     }
+  }
+
+  /* ---------- Words Behind the Work (testimonials) ----------
+     Only entries marked approved: true with real text are shown. Until then a short
+     note appears instead, so no review is ever invented or implied. */
+  function renderTestimonials() {
+    var box = $("tm"); if (!box) return;
+    var list = (D.testimonials || []).filter(function (t) { return t && t.approved === true && String(t.text || "").trim(); });
+    if (!list.length) {
+      var names = (D.clients || []).map(function (c) { return "<li>" + esc(c.name) + "</li>"; }).join("");
+      box.innerHTML = '<div class="tm-empty"><span class="tm-q" aria-hidden="true">“</span>' +
+        '<p class="tm-empty-lead">Words from the people I’ve worked with are being gathered, and they’ll appear here as they come in.</p>' +
+        (names ? '<p class="tm-with">Recent collaborations</p><ul class="tm-names">' + names + "</ul>" : "") + "</div>";
+      return;
+    }
+    var size = function (t) { var n = t.text.length; return n < 150 ? "sm" : n < 300 ? "md" : "lg"; };
+    box.innerHTML = '<div class="tm-viewport" id="tm-viewport"><ol class="tm-track">' + list.map(function (t, i) {
+      var who = [t.role, t.brand].filter(Boolean).map(esc).join(", ");
+      var src = /^https:\/\//i.test(t.sourceUrl || "") ? '<a class="tm-src" href="' + esc(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View source</a>' : "";
+      return '<li class="tm-card tm-' + size(t) + '" style="--i:' + i + '"><figure>' +
+        '<span class="tm-strip" aria-hidden="true"></span><span class="tm-no" aria-hidden="true">' + pad2(i + 1) + '</span>' +
+        '<span class="tm-q" aria-hidden="true">“</span><blockquote><p>' + esc(t.text) + "</p></blockquote>" +
+        '<figcaption>' + (t.image ? '<img src="' + esc(t.image) + '" alt="" loading="lazy" decoding="async" width="40" height="40">' : "") +
+        "<span><b>" + esc(t.name || t.brand) + "</b>" + (who ? "<small>" + who + "</small>" : "") + "</span>" +
+        (t.brand ? '<span class="tm-brand">' + esc(t.brand) + "</span>" : "") + "</figcaption>" +
+        ((t.date || src) ? '<p class="tm-meta">' + esc(t.date || "") + src + "</p>" : "") + "</figure></li>";
+    }).join("") + "</ol></div>" +
+      (list.length > 1 ? '<div class="tm-ctrl"><button class="tm-btn" type="button" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<span class="tm-count" aria-live="polite"><b>01</b> / ' + pad2(list.length) + "</span>" +
+        '<button class="tm-btn" type="button" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' : "");
+    if (list.length > 1) carousel(box, list.length);
+  }
+
+  function carousel(box, n) {
+    var vp = $("tm-viewport"), cards = [].slice.call(vp.querySelectorAll(".tm-card")), count = box.querySelector(".tm-count b");
+    var idx = 0, stopped = reduceMotion, timer = 0, inView = false;
+    function current() {
+      var x = vp.scrollLeft, best = 0, d = 1e9;
+      cards.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft - cards[0].offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+      return best;
+    }
+    function go(i) {
+      idx = (i + n) % n;
+      vp.scrollTo({ left: cards[idx].offsetLeft - cards[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function stop() { stopped = true; clearInterval(timer); }
+    box.querySelector(".tm-ctrl").addEventListener("click", function (e) {
+      var b = e.target.closest(".tm-btn"); if (!b) return;
+      stop(); go(current() + (+b.getAttribute("data-dir")));
+    });
+    ["pointerdown", "wheel", "touchstart", "keydown", "focusin"].forEach(function (ev) { vp.addEventListener(ev, stop, { passive: true }); });
+    var hover = false;
+    vp.addEventListener("pointerenter", function () { hover = true; });
+    vp.addEventListener("pointerleave", function () { hover = false; });
+    vp.addEventListener("scroll", function () { count.textContent = pad2(current() + 1); }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(vp);
+    if (!stopped) timer = setInterval(function () {
+      if (stopped || hover || !inView || document.hidden) return;
+      var atEnd = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
+      go(atEnd ? 0 : current() + 1);
+    }, 7000);
   }
 
   /* ---------- Selected clients ---------- */
@@ -425,9 +488,13 @@
   renderHero();
   renderClients();
   renderFeatured();
-  filters("editing-filters", D.videoEditingCategories, renderEditing); renderEditing("All");
+  var usedCats = (D.videoEditingCategories || []).filter(function (c) {
+    return (D.videoEditing || []).some(function (i) { return i.inSection !== false && (i.tags || []).indexOf(c) > -1; });
+  });
+  filters("editing-filters", usedCats, renderEditing); renderEditing("All");
   filters("photo-filters", D.photographyCategories, renderPhotos); renderPhotos("All");
-  filters("vg-filters", D.videographyCategories, renderFilms); renderFilms("All");
+  if ($("vg-filters")) { filters("vg-filters", D.videographyCategories, renderFilms); renderFilms("All"); }
+  renderTestimonials();
   renderCraft();
   renderContact();
   bindPreviews();

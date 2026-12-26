@@ -220,6 +220,7 @@ a.client:focus-visible{outline-offset:-3px}
 .dc-ph{position:absolute;left:0;top:0;bottom:0;width:0;z-index:4;pointer-events:none;transition:transform .18s linear}
 .dc-ph::before{content:"";position:absolute;top:26px;bottom:4px;left:-.75px;width:1.5px;background:var(--ink);box-shadow:0 0 14px rgba(236,106,44,.55)}
 .dc-ph b{position:absolute;top:12px;left:-6px;width:12px;height:15px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.dc-ph.flip i{left:auto;right:10px}
 .dc-ph i{position:absolute;top:11px;left:10px;padding:2px 7px;border-radius:4px;background:rgba(13,10,8,.85);border:1px solid rgba(243,235,228,.1);font:600 .66rem/1.3 var(--font);font-style:normal;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .edit-grid .card[data-orient="v"] .play-dot{width:40px;height:40px;right:10px;bottom:10px}
 .edit-grid .num{position:absolute;left:14px;bottom:13px;z-index:2;font:italic 500 1.05rem/1 var(--head);color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.55);pointer-events:none}
@@ -598,3 +599,74 @@ body.has-shotz .vf-cam{display:none}
 /* phones: his line pops up above the timeline pill */
 .shotz-bubble{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,calc(100vw - 24px));margin:0;padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(243,235,228,.96);color:#1a120d;font:500 .86rem/1.4 var(--font);opacity:0;translate:0 6px;transition:opacity .3s,translate .4s;pointer-events:none}
 .shotz-bubble.on{opacity:1;translate:none}
+
+/* =========================================================
+   Refinements: Motion & Film, ambient light, Words Behind the Work
+   ========================================================= */
+#testimonials{--hue:#7aa2e3}
+
+/* Motion & Film: with a small filter, clips keep sensible sizes instead of stretching */
+.dc [data-track="v1"] .dc-clip{max-width:620px}
+.dc [data-track="v2"] .dc-clip{max-width:440px}
+.dc [data-track="v3"] .dc-clip{max-width:230px}
+
+/* Ambient light behind Photography and Motion & Film: wide, soft colour fields that reach
+   the screen edges. Static (no animation), and always darker than the work in front. */
+.amb{position:relative;isolation:isolate}
+.amb::after{content:"";position:absolute;z-index:-1;top:-6%;bottom:-6%;left:50%;width:100vw;translate:-50% 0;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  background:
+    radial-gradient(ellipse 30% 42% at 0% 40%,rgba(63,179,165,.085),transparent 70%),
+    radial-gradient(ellipse 28% 40% at 100% 60%,rgba(236,106,44,.07),transparent 70%),
+    radial-gradient(ellipse 34% 30% at 84% 14%,rgba(122,32,52,.11),transparent 70%)}
+#photography.amb::after{background:
+    radial-gradient(ellipse 30% 42% at 0% 42%,rgba(122,32,52,.12),transparent 70%),
+    radial-gradient(ellipse 28% 40% at 100% 34%,rgba(63,179,165,.08),transparent 70%),
+    radial-gradient(ellipse 30% 30% at 92% 84%,rgba(236,106,44,.065),transparent 70%)}
+@media (max-width:760px){.amb::after{top:0;bottom:0;background:radial-gradient(ellipse 80% 40% at 0% 30%,rgba(63,179,165,.09),transparent 70%),radial-gradient(ellipse 80% 40% at 100% 75%,rgba(236,106,44,.08),transparent 70%)}}
+
+/* Photography: more columns on wide screens instead of wider cards */
+#photography .masonry{width:min(calc(100vw - 2 * var(--pad)),1500px);margin-left:calc((100% - min(calc(100vw - 2 * var(--pad)),1500px)) / 2);columns:260px}
+@media (min-width:1500px){#photography .masonry{columns:5 260px}}
+
+/* Words Behind the Work */
+.tm{position:relative}
+.tm-q{display:block;font:500 4.6rem/.6 var(--head);color:var(--hue);height:.42em}
+.tm-empty{position:relative;max-width:820px;padding:clamp(26px,4vw,44px);border:1px solid rgba(243,235,228,.08);border-radius:18px;background:linear-gradient(140deg,rgba(122,162,227,.07),rgba(21,16,13,.4) 55%)}
+.tm-empty-lead{font:500 clamp(1.25rem,2.3vw,1.7rem)/1.35 var(--head);color:var(--ink);max-width:34ch;margin-top:14px}
+.tm-with{margin-top:26px;font-size:.78rem;font-weight:600;color:var(--dim)}
+.tm-names{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tm-names li{padding:6px 12px;border-radius:999px;border:1px solid rgba(243,235,228,.1);font-size:.82rem;color:var(--muted)}
+.tm-viewport{position:relative;width:min(calc(100vw - 2 * var(--pad)),1560px);margin-left:calc((100% - min(calc(100vw - 2 * var(--pad)),1560px)) / 2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 46px;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tm-viewport::-webkit-scrollbar{display:none}
+.tm-track{list-style:none;margin:0;padding:0 3%;display:flex;align-items:flex-start;gap:22px;width:max-content}
+.tm-card{flex:none;scroll-snap-align:start;scroll-margin-left:3%}
+.tm-card.tm-sm{width:300px}.tm-card.tm-md{width:380px}.tm-card.tm-lg{width:470px}
+.tm-card:nth-child(3n+2){margin-top:34px}.tm-card:nth-child(3n){margin-top:12px}
+.tm-card figure{position:relative;margin:0;padding:34px 26px 22px;border-radius:16px;border:1px solid rgba(243,235,228,.08);background:linear-gradient(160deg,rgba(29,22,18,.92),rgba(17,13,11,.9));box-shadow:0 22px 50px -28px rgba(0,0,0,.7);transition:translate .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.tm-card figure:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--hue) 40%,transparent)}
+.tm-strip{position:absolute;left:18px;right:18px;top:12px;height:5px;background:repeating-linear-gradient(90deg,rgba(243,235,228,.12) 0 6px,transparent 6px 12px);border-radius:2px}
+.tm-no{position:absolute;right:20px;top:24px;font:italic 500 .85rem/1 var(--head);color:var(--dim)}
+.tm-card blockquote{margin:6px 0 20px}
+.tm-card blockquote p{font:500 1.06rem/1.55 var(--head);color:var(--ink)}
+.tm-lg blockquote p{font-size:1.14rem}
+.tm-card figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tm-card figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.tm-card figcaption b{display:block;font-weight:600;font-size:.92rem}
+.tm-card figcaption small{display:block;color:var(--muted);font-size:.78rem}
+.tm-brand{margin-left:auto;padding:4px 10px;border-radius:5px;background:color-mix(in srgb,var(--hue) 22%,#17110e);font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.tm-meta{margin-top:14px;display:flex;gap:14px;font-size:.76rem;color:var(--dim)}
+.tm-src{color:var(--muted);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.tm-ctrl{display:flex;align-items:center;gap:14px;margin-top:4px}
+.tm-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(243,235,228,.16);background:rgba(13,10,8,.5);color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s}
+.tm-btn:hover{border-color:var(--hue);background:color-mix(in srgb,var(--hue) 14%,transparent)}
+.tm-btn svg{width:18px;height:18px}
+.tm-count{font:600 .8rem/1 var(--font);color:var(--muted);font-variant-numeric:tabular-nums}
+.tm-count b{color:var(--ink)}
+@media (max-width:760px){
+  .tm-viewport{width:auto;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);-webkit-mask:none;mask:none}
+  .tm-track{padding:0 var(--pad);gap:14px}
+  .tm-card.tm-sm,.tm-card.tm-md,.tm-card.tm-lg{width:min(82vw,360px)}
+  .tm-card:nth-child(n){margin-top:0}
+  .tm-card{scroll-margin-left:var(--pad)}
+}
