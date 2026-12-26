@@ -53,6 +53,7 @@
       : placeholder(item);
     if (opts.preview && item.previewUrl) inner += '<video muted loop playsinline preload="none" data-src="' + esc(item.previewUrl) + '"></video>';
     if (item.placeholder) inner += '<span class="tag-sample">Sample</span>';
+    if (opts.num) inner += '<span class="rec-tag" aria-hidden="true"><i></i>REC</span><span class="num" aria-hidden="true">' + opts.num + "</span>";
     if (opts.play) inner += PLAY;
     return '<div class="frame"' + style + ">" + inner + "</div>";
   }
@@ -63,6 +64,7 @@
     var m;
     if ((m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(url))) return { type: "youtube", id: m[1] };
     if ((m = /vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/.exec(url))) return { type: "vimeo", id: m[1], hash: m[2] || "" };
+    if ((m = /instagram\.com\/(reel|p|tv)\/([\w-]+)/.exec(url))) return { type: "instagram", kind: m[1], id: m[2], src: "https://www.instagram.com/" + m[1] + "/" + m[2] + "/" };
     if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) return { type: "file", src: url };
     return { type: "link", src: url };
   }
@@ -72,15 +74,17 @@
     if (!v) return '<div class="soon"><div><b>Video coming soon</b>This project will be added here shortly.</div></div>';
     if (v.type === "youtube") return '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1" title="' + esc(title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     if (v.type === "vimeo") return '<iframe src="https://player.vimeo.com/video/' + v.id + "?autoplay=1" + (v.hash ? "&h=" + v.hash : "") + '" title="' + esc(title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-    if (v.type === "file") return '<video src="' + esc(v.src) + '" controls playsinline autoplay preload="metadata"></video>';
+    if (v.type === "instagram") return '<iframe src="https://www.instagram.com/' + v.kind + "/" + v.id + '/embed/" title="' + esc(title) + ' on Instagram" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"allowfullscreen></iframe>';
+    if (v.type === "file") return '<video src="' + esc(v.src) + '" controls playsinline autoplay muted preload="metadata"></video>';
     return '<div class="soon"><div><b>Watch on the original site</b><a class="btn btn-play" href="' + esc(v.src) + '" target="_blank" rel="noopener">Open video</a></div></div>';
   }
 
   /* ---------- Cards ---------- */
-  function videoCard(item, aspect) {
-    return '<button class="card" type="button" data-kind="video" data-id="' + esc(item.id) + '" aria-label="Play ' + esc(item.title) + '">' +
-      frame(item, { aspect: aspect, play: true, preview: true }) +
-      '<div class="meta"><div><p class="cat">' + esc(item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3><p>" + esc(item.description) + '</p></div><span class="view">View project</span></div></button>';
+  function videoCard(item, aspect, num) {
+    var ig = /instagram\.com\//.test(item.videoUrl || "");
+    return '<button class="card" type="button" data-kind="video" data-id="' + esc(item.id) + '" data-orient="' + (item.aspect === "9:16" ? "v" : "h") + '" aria-label="Play ' + esc(item.title) + '">' +
+      frame(item, { aspect: aspect, play: true, preview: true, num: num }) +
+      '<div class="meta"><div><p class="cat">' + esc(item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3>" + (item.description ? "<p>" + esc(item.description) + "</p>" : "") + '</div><span class="view">' + (ig ? "Play reel" : "View project") + "</span></div></button>";
   }
 
   function photoTile(item) {
@@ -125,8 +129,16 @@
   function empty(txt) { return '<p class="empty">' + txt + "</p>"; }
 
   function renderEditing(cat) {
-    var items = pick(D.videoEditing, cat);
-    $("editing-grid").innerHTML = items.length ? items.map(function (it) { return videoCard(it, ratio(it.aspect)); }).join("") : empty("Nothing in this category yet.");
+    var items = pick((D.videoEditing || []).filter(function (i) { return i.inSection !== false; }), cat);
+    var count = { h: 0, v: 0 }, totals = { h: 0, v: 0 };
+    items.forEach(function (it) { totals[it.aspect === "9:16" ? "v" : "h"]++; });
+    var odd = totals.h % 2 === 1;
+    $("editing-grid").innerHTML = items.length ? items.map(function (it) {
+      var o = it.aspect === "9:16" ? "v" : "h", n = ++count[o];
+      var pad = function (x) { return (x < 10 ? "0" : "") + x; };
+      var html = videoCard(it, ratio(it.aspect), pad(n) + '<small> / ' + pad(totals[o]) + "</small>");
+      return o === "h" && odd && n === totals.h ? html.replace('class="card"', 'class="card wide"') : html;
+    }).join("") : empty("Nothing in this category yet.");
   }
 
   var photoView = [];
@@ -229,12 +241,15 @@
   var modal = $("modal");
   function openVideo(item) {
     var a = item.aspect || "16:9";
+    var v = parseVideo(item.videoUrl);
     var cls = a === "9:16" || a === "4:5" ? "vid tall" : a === "1:1" ? "vid square" : "vid";
+    if (v && v.type === "instagram") cls = "vid ig" + (a === "9:16" ? " ig-v" : " ig-h");
     $("modal-media").innerHTML = '<div class="' + cls + '">' + playerHTML(item.videoUrl, item.title) + "</div>";
     $("modal-cat").textContent = [item.category, item.subcategory].filter(Boolean).join(" / ");
     $("modal-title").textContent = item.title;
     $("modal-desc").textContent = item.description || "";
     $("modal-sw").textContent = (item.software && item.software.length) ? "Made with " + item.software.join(", ") : "";
+    if (v && v.type === "instagram") $("modal-sw").insertAdjacentHTML("beforeend", '<a class="ig-open" href="' + esc(v.src) + '" target="_blank" rel="noopener noreferrer">Open on Instagram</a>');
     openDialog(modal, modal.querySelector(".modal-x"));
   }
   function closeVideo() { $("modal-media").innerHTML = ""; closeDialog(modal); }

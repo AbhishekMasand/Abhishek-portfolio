@@ -178,10 +178,27 @@ a.client:focus-visible{outline-offset:-3px}
 @media (max-width:860px){.feat-grid{grid-template-columns:1fr 1fr}.feat-grid .card,.feat-grid .card:nth-child(n){grid-column:auto;margin-top:0}.feat-grid .card:nth-child(4n+1){grid-column:1/-1}.feat-grid .card:nth-child(4n+1) .frame{aspect-ratio:16/9}.feat-grid .card:nth-child(4n+2){margin-top:0}.feat-grid .card:nth-child(4n+3){margin-top:48px}}
 @media (max-width:560px){.feat-grid{grid-template-columns:1fr}.feat-grid .card:nth-child(n){margin-top:0}.feat-grid .card:nth-child(4n+2) .frame,.feat-grid .card:nth-child(4n+4) .frame{aspect-ratio:4/5}}
 
-/* Video editing: masonry columns keep vertical reels and wide edits together */
-.edit-grid{columns:3 280px;column-gap:24px}
-.edit-grid .card{break-inside:avoid;margin-bottom:30px}
-@media (max-width:560px){.edit-grid{columns:2 150px;column-gap:14px}.edit-grid .meta p{display:none}.edit-grid .meta h3{font-size:1.05rem}}
+/* Video editing: horizontal edits two across at 16:9 (an odd last one runs full width),
+   vertical reels five across at 9:16 */
+.edit-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 22px}
+.edit-grid .card{flex:0 0 calc((100% - 22px) / 2)}
+.edit-grid .card.wide{flex-basis:100%}
+.edit-grid .card[data-orient="v"]{flex:0 0 calc((100% - 88px) / 5)}
+.edit-grid .card[data-orient="v"] .meta h3{font-size:1.08rem}
+.edit-grid .card[data-orient="v"] .play-dot{width:40px;height:40px;right:10px;bottom:10px}
+.edit-grid .num{position:absolute;left:14px;bottom:13px;z-index:2;font:italic 500 1.05rem/1 var(--head);color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.55);pointer-events:none}
+.edit-grid .num small{font-size:.72em;color:rgba(243,235,228,.6)}
+.rec-tag{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:rgba(13,10,8,.6);font:700 .6rem/1 var(--font);letter-spacing:.14em;color:var(--ink);opacity:0;translate:0 -4px;transition:opacity .3s,translate .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rec-tag i{width:6px;height:6px;border-radius:50%;background:#ff3b30;animation:recBlink 1.6s steps(1) infinite}
+.edit-grid .card:hover .rec-tag,.edit-grid .card:focus-visible .rec-tag{opacity:1;translate:none}
+/* film perforations slide in along the edges on hover */
+.edit-grid .frame::before,.edit-grid .frame::after{content:"";position:absolute;top:0;bottom:0;width:12px;z-index:2;pointer-events:none;background:#050403 repeating-linear-gradient(180deg,transparent 0 6px,rgba(243,235,228,.22) 6px 12px,transparent 12px 18px) 50% 0/5px 100% no-repeat;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.edit-grid .frame::before{left:0;transform:translateX(-100%)}
+.edit-grid .frame::after{right:0;transform:translateX(100%)}
+.edit-grid .card:hover .frame::before,.edit-grid .card:hover .frame::after,.edit-grid .card:focus-visible .frame::before,.edit-grid .card:focus-visible .frame::after{transform:none}
+.edit-grid .card:hover .num,.edit-grid .card:focus-visible .num{left:22px;transition:left .5s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:900px){.edit-grid .card[data-orient="v"]{flex-basis:calc((100% - 44px) / 3)}}
+@media (max-width:560px){.edit-grid{gap:28px 14px}.edit-grid .card{flex-basis:100%}.edit-grid .card[data-orient="v"]{flex-basis:calc((100% - 14px) / 2)}.edit-grid .meta p{display:none}.edit-grid .meta h3{font-size:1.05rem}}
 
 /* Photography masonry */
 .masonry{columns:3 260px;column-gap:14px}
@@ -248,6 +265,10 @@ body.locked{overflow:hidden}
 .modal-media{background:#000;display:flex;justify-content:center}
 .modal-media .vid{position:relative;width:100%;aspect-ratio:16/9}
 .modal-media .vid.tall{width:auto;height:min(78vh,820px);aspect-ratio:9/16}
+.modal-media .vid.ig{width:min(420px,100%);height:min(80vh,760px);aspect-ratio:auto}
+.modal-media .vid.ig-h{width:min(620px,100%);height:min(78vh,640px)}
+.modal-media .vid.ig iframe{background:#fff}
+.ig-open{display:table;margin-top:6px;font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:2px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1px no-repeat}
 .modal-media .vid.square{width:auto;height:min(78vh,820px);aspect-ratio:1/1;max-width:100%}
 .modal-media iframe,.modal-media video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
