@@ -573,7 +573,7 @@ body.locked .tl{opacity:0;pointer-events:none}
 /* =========================================================
    Mr. Shots stage (desktop) and portrait (phones)
    ========================================================= */
-.shotz{position:fixed;z-index:52;right:calc(var(--pad) - 14px);bottom:6px;height:clamp(130px,19vh,190px);aspect-ratio:150/190;width:auto;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.shotz{position:fixed;z-index:52;right:calc(var(--pad) - 14px);bottom:6px;height:clamp(130px,19vh,190px);aspect-ratio:239/328;width:auto;pointer-events:none;opacity:0;transition:opacity .6s ease}
 .shotz.ready{opacity:1}
 .shotz.ready.shy{opacity:.28}
 .shotz.shy .shotz-hit,.shotz.shy .shotz-hide{pointer-events:none}
@@ -582,6 +582,16 @@ body.locked .tl{opacity:0;pointer-events:none}
 body.locked .shotz,body.menu-open .shotz{opacity:0;visibility:hidden}
 .shotz canvas,.shotz-still{position:absolute;inset:0;width:100%;height:100%;display:block}
 .shotz-still{object-fit:contain;object-position:bottom}
+/* his rendered poses: crossfade, a little hop on change, slow breathing sway */
+.shotz-fig{position:absolute;inset:0;transform-origin:50% 100%;animation:shotsBreathe 5.2s ease-in-out infinite}
+.shotz-fig::before{content:"";position:absolute;left:22%;right:22%;bottom:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.shotz-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .45s ease;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));user-select:none;-webkit-user-drag:none}
+.shotz-fig img.on{opacity:1}
+.shotz-fig.hop img.on{animation:shotsHop .55s cubic-bezier(.2,.8,.2,1)}
+.shotz-fig.still,.shotz-fig.still img{animation-play-state:paused}
+@keyframes shotsBreathe{0%,100%{transform:rotate(0) scale(1,1)}30%{transform:rotate(.6deg) scale(1.006,1.012)}65%{transform:rotate(-.5deg) scale(1,1.004)}}
+@keyframes shotsHop{0%{transform:translateY(5px) scale(.97)}60%{transform:translateY(-2px) scale(1.01)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){.shotz-fig,.shotz-fig.hop img.on{animation:none}.shotz-fig img{transition:none}}
 .shotz-hit{position:absolute;left:26%;right:26%;top:8%;bottom:6%;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;border-radius:40px}
 .shotz-tag{position:absolute;left:50%;bottom:-2px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:10px;background:rgba(15,11,9,.72);border:1px solid rgba(243,235,228,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;pointer-events:none;opacity:0;translate:-50% 6px;transition:opacity .35s,translate .35s}
 .shotz-tag b{font:500 .95rem/1 var(--head);color:var(--ink);letter-spacing:.01em}

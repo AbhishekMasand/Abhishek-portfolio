@@ -1,27 +1,29 @@
 /*
-  Boots Mr. Shots only where it makes sense.
-  - Desktop with a mouse, WebGL and motion allowed: the live 3D character,
-    loaded after the page has settled (Three.js is ~175 KB compressed).
-  - Phones, tablets, reduced motion or no WebGL: a still portrait of him in the
-    timeline pill (tap for his line). No 3D is downloaded.
-  He reacts to the section in view (cp:section from studio.js), says a line,
-  and takes your photo if you click him. He can be hidden; the choice is remembered.
+  Mr. Shots, the little guide on the creative page.
+  - Desktop with a mouse: his rendered poses (assets/creative/mr-shots/*.webp, ~75 KB in all).
+    He changes pose with the section in view, breathes and sways a little, and takes your
+    photo if you click him. These are images with gentle motion, not a 3D model.
+  - If a 3D model is set in data/projects.js (mascotModel) and WebGL is available, that is used instead.
+  - Phones and tablets: his portrait in the timeline pill (tap for his line).
+  He fades back over buttons, links and thumbnails, and can be hidden; the choice is remembered.
 */
 (function () {
   "use strict";
   var LINES = {
     opening: "Hi, I’m Mr. Shots. I’ll be your little guide today.",
-    clients: "On location. These are the people I’ve shot for.",
-    featured: "Rolling on the favourites.",
+    clients: "On the road. These are the people I’ve shot for.",
+    featured: "On location. Start with the favourites.",
     editing: "Action! Then straight into the edit.",
     photography: "Hold still… got it.",
     videography: "Rolling. Quiet on set, please.",
     testimonials: "The best part of the job? The people behind the frames.",
-    craft: "Every frame takes a bit of all of this.",
+    craft: "And then it’s me and the edit.",
     contact: "That’s a wrap. Let’s make the next one together.",
     visitor: "Got your good side."
   };
   var POSTER = "../assets/creative/mr-shots.png";
+  var POSES = ["welcome", "travel", "location", "action", "shooting", "director", "editing"];
+  var SECTION_POSE = { opening: "welcome", clients: "travel", featured: "location", editing: "action", photography: "shooting", testimonials: "director", craft: "editing", contact: "welcome" };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
@@ -30,7 +32,8 @@
   function hasWebGL() {
     try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
   }
-  var live = fine && !reduce && !saveData && innerWidth >= 1024 && hasWebGL();
+  var MODEL = (window.CREATIVE_DATA && window.CREATIVE_DATA.mascotModel) || "";
+  var live = !!MODEL && fine && !reduce && !saveData && innerWidth >= 1024 && hasWebGL();
   var section = "opening", api = null, sayTimer = 0;
 
   /* ---------- Stage (desktop) ---------- */
@@ -38,7 +41,9 @@
   stage.className = "shotz"; stage.id = "shotz";
   stage.innerHTML =
     '<p class="shotz-say" aria-hidden="true"></p>' +
-    (live ? '<canvas aria-hidden="true"></canvas>' : '<img class="shotz-still" src="' + POSTER + '" alt="" width="150" height="190">') +
+    (live ? '<canvas aria-hidden="true"></canvas>' : '<div class="shotz-fig" aria-hidden="true">' + POSES.map(function (p) {
+      return '<img src="../assets/creative/mr-shots/' + p + '.webp" alt="" width="239" height="328" decoding="async" data-pose="' + p + '">';
+    }).join("") + "</div>") +
     '<button class="shotz-hit" type="button" aria-label="Mr. Shots, your personal cameraman. Click and he takes your photo."></button>' +
     '<p class="shotz-tag" aria-hidden="true"><b>Mr. Shots</b><span>Your personal cameraman</span></p>' +
     '<button class="shotz-hide" type="button" aria-label="Hide Mr. Shots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
@@ -134,25 +139,53 @@
   document.addEventListener("visibilitychange", sync);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
-  /* ---------- Load the 3D character after the page settles ---------- */
+  /* ---------- His rendered poses ---------- */
+  function mountSprites() {
+    var fig = stage.querySelector(".shotz-fig"), imgs = {}, cur = "";
+    [].forEach.call(fig.querySelectorAll("img"), function (im) { imgs[im.dataset.pose] = im; });
+    function pose(p) {
+      if (!imgs[p] || p === cur) return;
+      if (cur) imgs[cur].classList.remove("on");
+      imgs[p].classList.add("on"); cur = p;
+      fig.classList.remove("hop"); void fig.offsetWidth; fig.classList.add("hop");
+    }
+    return {
+      setState: function (id) { pose(SECTION_POSE[id] || "welcome"); },
+      setTint: function () {},
+      pause: function () { fig.classList.add("still"); },
+      resume: function () { fig.classList.remove("still"); },
+      react: function () {
+        pose("shooting");
+        setTimeout(function () { if (window.CPStudio) window.CPStudio.flash(0.35); }, 450);
+      }
+    };
+  }
+  function ready(mounted) {
+    api = mounted;
+    window.__shotz = { get state() { return section; }, api: api };
+    stage.classList.add("ready");
+    api.setState(section);
+    if (stage.hidden) api.pause();
+    sync(); requestShy();
+    setTimeout(function () { if (!said.opening && section === "opening") { said.opening = 1; speak("opening"); } }, 1800);
+  }
+  if (desktop && !live) {
+    var imgsReady = function () { ready(mountSprites()); };
+    if (document.readyState === "complete") setTimeout(imgsReady, 400); else addEventListener("load", function () { setTimeout(imgsReady, 400); });
+    return;
+  }
+
+  /* ---------- Or a 3D model, if one is set ---------- */
   if (!live || !desktop) return;
   function boot() {
     var opts = { flash: function (s) { if (window.CPStudio) window.CPStudio.flash(s == null ? 0.3 : s); } };
-    var GLB = (window.CREATIVE_DATA && window.CREATIVE_DATA.mascotModel) || "";
-    import("./shotz.js").then(function (m) {
-      return GLB ? m.mountGLB(stage, opts, GLB).catch(function () { return m.mount(stage, opts); }) : m.mount(stage, opts);
-    }).then(function (mounted) {
-      api = mounted;
-      window.__shotz = { get state() { return section; }, api: api };
-      stage.classList.add("ready");
-      api.setState(section);
-      if (stage.hidden) api.pause();
-      setTimeout(function () { if (!said.opening && section === "opening") { said.opening = 1; speak("opening"); } }, 2200);
-    }).catch(function (err) {
-      // No 3D after all: fall back to the still portrait
-      stage.querySelector("canvas").outerHTML = '<img class="shotz-still" src="' + POSTER + '" alt="" width="150" height="190">';
-      stage.classList.add("ready");
-      if (window.console) console.warn("Mr. Shots 3D unavailable:", err && err.message);
+    import("./shotz.js").then(function (m) { return m.mountGLB(stage, opts, MODEL); }).then(ready).catch(function (err) {
+      // The model didn't load: use his rendered poses instead
+      stage.querySelector("canvas").outerHTML = '<div class="shotz-fig" aria-hidden="true">' + POSES.map(function (p) {
+        return '<img src="../assets/creative/mr-shots/' + p + '.webp" alt="" width="239" height="328" data-pose="' + p + '">';
+      }).join("") + "</div>";
+      ready(mountSprites());
+      if (window.console) console.warn("Mr. Shots model unavailable:", err && err.message);
     });
   }
   var start = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 1500 }); else boot(); }, 600); };

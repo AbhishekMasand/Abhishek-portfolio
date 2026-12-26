@@ -40,16 +40,18 @@ The creative page has an enquiry form that uses Netlify Forms. In Netlify, open 
 ## Mr. Shots (the little guide on the creative page)
 
 - Code: `creative-portfolio/shotz.js` (the character and his poses) and `shotz-boot.js` (when and where he loads, his lines).
-- His lines per section are in `LINES` at the top of `shotz-boot.js`. Which pose goes with which section is `SECTION_POSE` in `shotz.js`.
-- Right now he's built in code with Three.js (in `creative-portfolio/vendor/three/`). He loads only on desktop with a mouse,
-  after the page has settled. Phones, tablets and reduced-motion visitors get his still portrait (`assets/creative/mr-shots.png`).
-- He sits in the bottom-right corner at about 18% of the screen height, and fades back (and lets clicks through) whenever
-  he's over a button, link, card or thumbnail.
+- His lines per section are in `LINES`, and which pose goes with which section is `SECTION_POSE`, both at the top of `shotz-boot.js`.
+- He's made from 7 rendered poses in `assets/creative/mr-shots/` (welcome, travel, location, action, shooting, director,
+  editing; about 75 KB in all). He crossfades between them as you scroll, with a slow breathing sway. To change a pose,
+  replace its `.webp` with a transparent image of the same size (239×328).
+- He shows on desktop with a mouse, in the bottom-right corner at about 18% of the screen height, and fades back
+  (letting clicks through) over buttons, links, cards and thumbnails. Phones and tablets get his portrait
+  (`assets/creative/mr-shots.png`) in the timeline pill.
 
 ### Swapping in a proper 3D model
 
 Put the file at `assets/creative/mr-shots.glb`, set `mascotModel: "/assets/creative/mr-shots.glb"` at the top of
-`creative-portfolio/data/projects.js`, and push. If the file fails to load, the code-built figure is used instead. What the file needs:
+`creative-portfolio/data/projects.js`, and push. If the file fails to load, the rendered poses are used instead. What the file needs:
 
 - One GLB file, under 2 MB (Draco or Meshopt compression is fine), under 15k triangles, at most 2 textures at 1024px.
 - Character standing at the origin, facing +Z, feet on the ground, about 1 unit tall. Y up.
