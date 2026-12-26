@@ -137,6 +137,10 @@
     tl.classList.toggle("show", scrollY > innerHeight * 0.3 && !document.body.classList.contains("menu-open"));
   }
   Studio.section = function () { return secs[Math.max(0, activeI)].id; };
+  // The Video Editing timeline reports the clip under its playhead: show it in the dock.
+  document.addEventListener("cp:clip", function (e) {
+    if (secs[activeI] && secs[activeI].id === "editing") tlSec.textContent = "Editing: clip " + e.detail.n;
+  });
 
   tl.addEventListener("click", function (e) {
     var c = e.target.closest(".tl-clip"); if (!c) return;

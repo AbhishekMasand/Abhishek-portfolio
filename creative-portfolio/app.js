@@ -127,18 +127,106 @@
   function pick(list, cat) { return (list || []).filter(function (i) { return cat === "All" || i.subcategory === cat; }); }
   function empty(txt) { return '<p class="empty">' + txt + "</p>"; }
 
-  function renderEditing(cat) {
-    var items = pick((D.videoEditing || []).filter(function (i) { return i.inSection !== false; }), cat);
-    var count = { h: 0, v: 0 }, totals = { h: 0, v: 0 };
-    items.forEach(function (it) { totals[it.aspect === "9:16" ? "v" : "h"]++; });
-    var odd = totals.h % 2 === 1;
-    $("editing-grid").innerHTML = items.length ? items.map(function (it) {
-      var o = it.aspect === "9:16" ? "v" : "h", n = ++count[o];
-      var pad = function (x) { return (x < 10 ? "0" : "") + x; };
-      var html = videoCard(it, ratio(it.aspect), pad(n) + '<small> / ' + pad(totals[o]) + "</small>");
-      return o === "h" && odd && n === totals.h ? html.replace('class="card"', 'class="card wide"') : html;
-    }).join("") : empty("Nothing in this category yet.");
+  /* ---------- Video editing: The Director's Cut (a multi-track timeline) ----------
+     V1 primary footage (first three horizontal edits), V2 secondary (the rest),
+     V3 vertical reels, A1 a decorative waveform. Order and numbering never change
+     with the filters; clip widths vary so the tracks read like a real cut. */
+  var DC_W = [1.3, 0.95, 1.12, 0.9, 1.15, 0.82, 1.04, 0.96, 1.2, 0.88, 1.08, 1, 1.16, 0.9, 1.05, 0.94];
+  var DC_RUNTIME = 120; // the section plays as a 2-minute sequence
+  function pad2(x) { return (x < 10 ? "0" : "") + x; }
+  function tcode(sec) { var f = Math.floor(sec * 24), s2 = Math.floor(f / 24); return pad2(Math.floor(s2 / 3600)) + ":" + pad2(Math.floor(s2 / 60) % 60) + ":" + pad2(s2 % 60) + ":" + pad2(f % 24); }
+  function waveSVG() {
+    var b = "", n = 180;
+    for (var i = 0; i < n; i++) {
+      var h = 0.18 + Math.abs(Math.sin(i * 0.61) * Math.cos(i * 0.137)) * 0.62 + ((i * 7919) % 13) / 60;
+      h = Math.min(0.96, h); var y = (1 - h) * 20;
+      b += '<rect x="' + (i * 4) + '" y="' + y.toFixed(1) + '" width="1.6" height="' + (h * 40).toFixed(1) + '" rx=".8"/>';
+    }
+    return "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n * 4) + ' 40" preserveAspectRatio="none">' + b + "</svg>") + "\")";
   }
+  var WAVE = waveSVG();
+
+  function renderEditing(cat) {
+    var all = (D.videoEditing || []).filter(function (i) { return i.inSection !== false; });
+    var seq = {}; all.forEach(function (it, i) { seq[it.id] = i + 1; });
+    var isV = function (it) { return it.aspect === "9:16"; };
+    var primary = all.filter(function (i) { return !isV(i); }).slice(0, 3).map(function (i) { return i.id; });
+    var items = pick(all, cat);
+    var tracks = [
+      { k: "v1", name: "V1", sub: "Primary", items: items.filter(function (i) { return !isV(i) && primary.indexOf(i.id) > -1; }) },
+      { k: "v2", name: "V2", sub: "Secondary", items: items.filter(function (i) { return !isV(i) && primary.indexOf(i.id) === -1; }) },
+      { k: "v3", name: "V3", sub: "Reels", items: items.filter(isV) }
+    ].filter(function (t) { return t.items.length; });
+    if (!tracks.length) { $("editing-grid").innerHTML = empty("Nothing in this category yet."); return; }
+    var ticks = "";
+    for (var t = 0; t <= 6; t++) ticks += '<span style="left:' + (t / 6 * 100).toFixed(3) + '%">' + tcode(t / 6 * DC_RUNTIME).slice(3, 8) + "</span>";
+    $("editing-grid").innerHTML =
+      '<div class="dc">' +
+        '<div class="dc-top"><p class="dc-title"><b>The Director’s Cut</b><span>Every frame. Every cut. Every story.</span></p>' +
+        '<p class="dc-now" aria-hidden="true"><i></i><span id="dc-now">' + all.length + " clips on " + tracks.length + " tracks</span></p></div>" +
+        '<div class="dc-body">' +
+          '<div class="dc-row dc-ruler" aria-hidden="true"><span class="dc-lab"></span><div class="dc-lane">' + ticks + "</div></div>" +
+          tracks.map(function (tr) {
+            return '<div class="dc-row" data-track="' + tr.k + '"><span class="dc-lab" aria-hidden="true"><b>' + tr.name + "</b>" + tr.sub + '</span><div class="dc-lane">' +
+              tr.items.map(function (it) {
+                var n = seq[it.id];
+                return '<div class="dc-clip" style="--w:' + DC_W[(n - 1) % DC_W.length] + '" data-n="' + pad2(n) + '" data-title="' + esc(it.title) + '">' +
+                  videoCard(it, ratio(it.aspect), pad2(n)) + "</div>";
+              }).join("") + "</div></div>";
+          }).join("") +
+          '<div class="dc-row dc-a1" aria-hidden="true"><span class="dc-lab"><b>A1</b>Audio</span><div class="dc-lane"><div class="dc-wave" style="--wave:' + WAVE.replace(/"/g, "&quot;") + '"></div></div></div>' +
+          '<div class="dc-ph" aria-hidden="true"><b></b><i>00:00:00:00</i></div>' +
+        "</div>" +
+      "</div>";
+    dcSetup();
+  }
+
+  /* Playhead: follows your scroll through the section, lights the clips under it */
+  var dc = { on: false, ticking: false, last: "" };
+  function dcSetup() {
+    dc.body = document.querySelector("#editing-grid .dc-body");
+    dc.ph = document.querySelector("#editing-grid .dc-ph");
+    dc.wave = document.querySelector("#editing-grid .dc-wave");
+    dc.now = $("dc-now");
+    dc.clips = [].slice.call(document.querySelectorAll("#editing-grid .dc-clip"));
+    dc.last = "";
+    dcUpdate();
+  }
+  function dcUpdate() {
+    dc.ticking = false;
+    if (!dc.body || !dc.body.isConnected) return;
+    var r = dc.body.getBoundingClientRect(), vh = innerHeight;
+    var p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.35)));
+    var lane = dc.body.querySelector(".dc-row:not(.dc-ruler) .dc-lane");
+    if (!lane) return;
+    if (!dc.ph.offsetParent) { dc.clips.forEach(function (c) { c.classList.remove("is-live"); }); return; } // phones: no playhead
+    var x0 = lane.offsetLeft, w = lane.offsetWidth, x = x0 + p * w;
+    dc.ph.style.transform = "translateX(" + x.toFixed(1) + "px)";
+    dc.ph.querySelector("i").textContent = tcode(p * DC_RUNTIME);
+    dc.wave.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+    var live = [], lead = null, best = 1e9;
+    dc.clips.forEach(function (c) {
+      var a = c.offsetLeft + c.parentNode.offsetLeft, b = a + c.offsetWidth;
+      var hit = x >= a - 3 && x <= b + 3;
+      c.classList.toggle("is-live", hit);
+      var d = Math.abs((a + b) / 2 - x);
+      if (d < best) { best = d; lead = c; }
+      if (hit) live.push(c);
+    });
+    if (live.length) lead = live[0]; // the top track's clip under the playhead leads
+    var key = lead ? lead.getAttribute("data-n") : "";
+    if (key && key !== dc.last && p > 0 && p < 1) {
+      dc.last = key;
+      dc.now.textContent = "Clip " + key + ": " + lead.getAttribute("data-title");
+      document.dispatchEvent(new CustomEvent("cp:clip", { detail: { n: key, title: lead.getAttribute("data-title") } }));
+    }
+  }
+  function dcRequest() { if (!dc.ticking && dc.on) { dc.ticking = true; requestAnimationFrame(dcUpdate); } }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { dc.on = en[0].isIntersecting; if (dc.on) dcRequest(); }).observe($("editing"));
+  } else dc.on = true;
+  addEventListener("scroll", dcRequest, { passive: true });
+  addEventListener("resize", function () { dc.on && dcUpdate(); });
 
   var photoView = [];
   function renderPhotos(cat) {
