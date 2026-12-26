@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Portfolio, Abhishek Masand: video editing, photography, videography</title>
+<meta name="description" content="Video editing, photography and videography by Abhishek Masand. Reels, cinematic edits, travel films, portraits and more.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creative Portfolio, Abhishek Masand">
+<meta property="og:description" content="Stories told through frames: video editing, photography and videography.">
+<meta name="theme-color" content="#0d0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="back" href="../" aria-label="Back to Abhishek Masand's main site">
+    <span class="mono" aria-hidden="true">AM</span>
+    <span class="back-name">Abhishek Masand</span>
+  </a>
+  <nav aria-label="Creative portfolio">
+    <ul>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#editing">Editing</a></li>
+      <li><a href="#photography">Photography</a></li>
+      <li><a href="#videography">Videography</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="pro-link" href="../#work">Professional work</a>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" id="hero-media" aria-hidden="true">
+      <div class="hero-frame"></div>
+      <div class="grain"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="roles">VIDEO EDITOR <span>|</span> PHOTOGRAPHER <span>|</span> VIDEOGRAPHER</p>
+      <h1 id="hero-title">Stories told<br>through frames.</h1>
+      <p class="hero-text">I’m a visual storyteller passionate about transforming ideas into engaging visual experiences through video editing, photography and videography.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-play" id="play-reel" type="button">
+          <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          Play showreel
+        </button>
+        <a class="btn btn-ghost" href="#featured">Explore my work</a>
+      </div>
+    </div>
+    <div class="letterbox top" aria-hidden="true"></div>
+    <div class="letterbox bottom" aria-hidden="true"></div>
+  </section>
+
+  <section class="block" id="featured" aria-labelledby="featured-title">
+    <div class="head">
+      <h2 id="featured-title">Featured work</h2>
+      <p>A few pieces I’m proud of, across editing, photography and film.</p>
+    </div>
+    <div class="feat-grid" id="featured-grid"></div>
+  </section>
+
+  <section class="block" id="editing" aria-labelledby="editing-title">
+    <div class="head">
+      <h2 id="editing-title">Video editing</h2>
+      <p>Reels, cinematic edits and brand videos, cut for the screen they’ll be watched on.</p>
+    </div>
+    <div class="chips" id="editing-filters" role="group" aria-label="Filter video editing projects"></div>
+    <div class="edit-grid" id="editing-grid"></div>
+  </section>
+
+  <section class="block" id="photography" aria-labelledby="photo-title">
+    <div class="head">
+      <h2 id="photo-title">Photography</h2>
+      <p>Travel, portraits, streets and products. Tap any photo to see it full screen.</p>
+    </div>
+    <div class="chips" id="photo-filters" role="group" aria-label="Filter photographs"></div>
+    <div class="masonry" id="photo-grid"></div>
+  </section>
+
+  <section class="block" id="videography" aria-labelledby="vg-title">
+    <div class="head">
+      <h2 id="vg-title">Videography</h2>
+      <p>From planning the shot to the final frame.</p>
+    </div>
+    <div class="chips" id="vg-filters" role="group" aria-label="Filter videography projects"></div>
+    <div class="films" id="vg-list"></div>
+  </section>
+
+  <section class="block skills-block" id="craft" aria-labelledby="craft-title">
+    <div class="head">
+      <h2 id="craft-title">Craft</h2>
+    </div>
+    <ul class="craft" id="craft-list"></ul>
+    <div class="tools" id="tools" hidden>
+      <h3>Software and tools</h3>
+      <ul id="tools-list"></ul>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <h2 id="contact-title">Have a story to tell?</h2>
+      <p>Let’s collaborate and create something memorable.</p>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+    <form class="form" name="creative-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="enquiry">
+      <input type="hidden" name="form-name" value="creative-enquiry">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label>Name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>What do you need?
+        <select name="service">
+          <option>Video editing</option>
+          <option>Photography</option>
+          <option>Videography</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Tell me about your project<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn btn-play" type="submit">Send message</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Abhishek Masand</span>
+  <a href="../">Back to the main site</a>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-info">
+      <p class="modal-cat" id="modal-cat"></p>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <p class="modal-sw" id="modal-sw"></p>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-btn lb-x" type="button" data-lb="close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <div class="lb-img" id="lb-img"></div>
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<script src="data/projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
