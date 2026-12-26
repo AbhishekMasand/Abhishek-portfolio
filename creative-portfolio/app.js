@@ -492,7 +492,8 @@
     return (D.videoEditing || []).some(function (i) { return i.inSection !== false && (i.tags || []).indexOf(c) > -1; });
   });
   filters("editing-filters", usedCats, renderEditing); renderEditing("All");
-  filters("photo-filters", D.photographyCategories, renderPhotos); renderPhotos("All");
+  var usedPhotoCats = (D.photographyCategories || []).filter(function (c) { return (D.photography || []).some(function (p) { return p.subcategory === c; }); });
+  filters("photo-filters", usedPhotoCats, renderPhotos); renderPhotos("All");
   if ($("vg-filters")) { filters("vg-filters", D.videographyCategories, renderFilms); renderFilms("All"); }
   renderTestimonials();
   renderCraft();

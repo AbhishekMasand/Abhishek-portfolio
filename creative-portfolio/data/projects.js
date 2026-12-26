@@ -157,15 +157,19 @@ window.CREATIVE_DATA = {
       description: "Placeholder. A mood-driven edit with colour grading and sound design." }
   ],
 
+  /* PHOTOGRAPHY: image = full size for the viewer, thumbnail = the smaller grid copy.
+     Titles are editable; filters with no photos stay hidden. */
   photography: [
-    { id: "ph-1", title: "Mountain light", category: "Photography", subcategory: "Travel Photography", image: "", thumbnail: "", width: 1200, height: 1500, featured: true, placeholder: true, description: "Placeholder travel photo." },
-    { id: "ph-2", title: "Portrait study", category: "Photography", subcategory: "Portrait Photography", image: "", thumbnail: "", width: 1200, height: 1600, featured: false, placeholder: true, description: "Placeholder portrait." },
-    { id: "ph-3", title: "City corners", category: "Photography", subcategory: "Street Photography", image: "", thumbnail: "", width: 1600, height: 1067, featured: false, placeholder: true, description: "Placeholder street photo." },
-    { id: "ph-4", title: "Product still", category: "Photography", subcategory: "Product Photography", image: "", thumbnail: "", width: 1200, height: 1200, featured: false, placeholder: true, description: "Placeholder product photo." },
-    { id: "ph-5", title: "Light and shadow", category: "Photography", subcategory: "Creative Photography", image: "", thumbnail: "", width: 1200, height: 1500, featured: false, placeholder: true, description: "Placeholder creative photo." },
-    { id: "ph-6", title: "On the road", category: "Photography", subcategory: "Travel Photography", image: "", thumbnail: "", width: 1600, height: 1067, featured: false, placeholder: true, description: "Placeholder travel photo." },
-    { id: "ph-7", title: "Street portrait", category: "Photography", subcategory: "Street Photography", image: "", thumbnail: "", width: 1200, height: 1600, featured: false, placeholder: true, description: "Placeholder street photo." },
-    { id: "ph-8", title: "Still life", category: "Photography", subcategory: "Creative Photography", image: "", thumbnail: "", width: 1600, height: 1067, featured: false, placeholder: true, description: "Placeholder creative photo." }
+    { id: "ph01", title: "The Place Where I Belong", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph01.jpg", thumbnail: "/assets/creative/photography/ph01-thumb.jpg", width: 1440, height: 1800, featured: true, description: "" },
+    { id: "ph02", title: "Brick and bell tower", category: "Photography", subcategory: "Street Photography", image: "/assets/creative/photography/ph02.jpg", thumbnail: "/assets/creative/photography/ph02-thumb.jpg", width: 976, height: 1440, featured: false, description: "" },
+    { id: "ph03", title: "Shoreline at golden hour", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph03.jpg", thumbnail: "/assets/creative/photography/ph03-thumb.jpg", width: 1440, height: 1920, featured: false, description: "" },
+    { id: "ph04", title: "तू इक तोहफ़ा है खुदा का", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph04.jpg", thumbnail: "/assets/creative/photography/ph04-thumb.jpg", width: 1440, height: 1440, featured: false, description: "" },
+    { id: "ph05", title: "तेरी नज़रों का दिल पे हुआ है असर", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph05.jpg", thumbnail: "/assets/creative/photography/ph05-thumb.jpg", width: 1440, height: 1440, featured: false, description: "" },
+    { id: "ph06", title: "Symmetry in the garden", category: "Photography", subcategory: "Street Photography", image: "/assets/creative/photography/ph06.jpg", thumbnail: "/assets/creative/photography/ph06-thumb.jpg", width: 1080, height: 1440, featured: false, description: "" },
+    { id: "ph07", title: "Road through the pines", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph07.jpg", thumbnail: "/assets/creative/photography/ph07-thumb.jpg", width: 894, height: 1440, featured: false, description: "" },
+    { id: "ph08", title: "Where the stream runs", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph08.jpg", thumbnail: "/assets/creative/photography/ph08-thumb.jpg", width: 1440, height: 1487, featured: false, description: "" },
+    { id: "ph09", title: "The forest in its eye", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph09.jpg", thumbnail: "/assets/creative/photography/ph09-thumb.jpg", width: 1402, height: 1867, featured: false, description: "" },
+    { id: "ph10", title: "Watchful", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph10.jpg", thumbnail: "/assets/creative/photography/ph10-thumb.jpg", width: 1086, height: 1446, featured: false, description: "" }
   ],
 
   videography: [
