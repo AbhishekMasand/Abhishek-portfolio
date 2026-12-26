@@ -336,6 +336,8 @@
       : ig ? '<div class="soon">' + (item.thumbnail ? '<img class="soon-bg" src="' + esc(item.thumbnail) + '" alt="">' : "") + '<div><b>' + esc(item.title) + '</b>This one plays on Instagram.<br><a class="btn btn-play" href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Watch on Instagram</a></div></div>'
       : playerHTML("", item.title);
     $("modal-media").innerHTML = '<div class="' + cls + '">' + media + "</div>";
+    var vEl = $("modal-media").querySelector("video");
+    if (vEl && item.framePosition) { vEl.style.objectFit = "cover"; vEl.style.objectPosition = "50% " + item.framePosition; }
     $("modal-cat").textContent = [item.category, item.subcategory].filter(Boolean).join(" / ");
     $("modal-title").textContent = item.title;
     $("modal-desc").textContent = item.description || "";

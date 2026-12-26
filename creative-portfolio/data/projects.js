@@ -78,41 +78,43 @@ window.CREATIVE_DATA = {
     - instagramUrl: the reel on Instagram, shown as a "Watch on Instagram" link.
     - thumbnail: cover image, e.g. "/assets/creative/video-editing/h01.jpg". Until then a numbered frame is shown.
     - previewUrl (optional): a short silent .mp4 that plays when someone hovers the card on desktop.
+    - framePosition (optional): for a 16:9 video exported inside a 9:16 frame, the player crops to the
+      picture without re-encoding; the value is the picture's vertical position (h07 uses "48.7%").
     - title / description: rename freely.
   */
   videoEditing: [
     { id: "ve-h01", title: "Horizontal edit 01", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DSue1PwCO_4/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h01.mp4", instagramUrl: "https://www.instagram.com/reel/DSue1PwCO_4/", thumbnail: "/assets/creative/video-editing/h01.jpg", previewUrl: "/assets/creative/video-editing/h01-preview.mp4", software: [], description: "" },
     { id: "ve-h02", title: "Horizontal edit 02", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
       videoUrl: "/assets/creative/video-editing/h02.mp4", instagramUrl: "https://www.instagram.com/reel/DWectWuEqQG/", thumbnail: "/assets/creative/video-editing/h02.jpg", previewUrl: "/assets/creative/video-editing/h02-preview.mp4", software: [], description: "" },
     { id: "ve-h03", title: "Horizontal edit 03", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DKR6vd_zYYf/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h03.mp4", instagramUrl: "https://www.instagram.com/reel/DKR6vd_zYYf/", thumbnail: "/assets/creative/video-editing/h03.jpg", previewUrl: "/assets/creative/video-editing/h03-preview.mp4", software: [], description: "" },
     { id: "ve-h04", title: "Horizontal edit 04", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DWrR7JKEnO_/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h04.mp4", instagramUrl: "https://www.instagram.com/reel/DWrR7JKEnO_/", thumbnail: "/assets/creative/video-editing/h04.jpg", previewUrl: "/assets/creative/video-editing/h04-preview.mp4", software: [], description: "" },
     { id: "ve-h05", title: "Horizontal edit 05", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DZXv3XGhqyU/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h05.mp4", instagramUrl: "https://www.instagram.com/reel/DZXv3XGhqyU/", thumbnail: "/assets/creative/video-editing/h05.jpg", previewUrl: "/assets/creative/video-editing/h05-preview.mp4", software: [], description: "" },
     { id: "ve-h06", title: "Horizontal edit 06", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DQ1Yc4GEoGb/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h06.mp4", instagramUrl: "https://www.instagram.com/reel/DQ1Yc4GEoGb/", thumbnail: "/assets/creative/video-editing/h06.jpg", previewUrl: "/assets/creative/video-editing/h06-preview.mp4", software: [], description: "" },
     { id: "ve-h07", title: "Horizontal edit 07", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DRW-T6mCG3C/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h07.mp4", instagramUrl: "https://www.instagram.com/reel/DRW-T6mCG3C/", thumbnail: "/assets/creative/video-editing/h07.jpg", previewUrl: "/assets/creative/video-editing/h07-preview.mp4", framePosition: "48.7%", software: [], description: "" },
     { id: "ve-v01", title: "Vertical reel 01", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DQRPzOpkrOX/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v01.mp4", instagramUrl: "https://www.instagram.com/reel/DQRPzOpkrOX/", thumbnail: "/assets/creative/video-editing/v01.jpg", previewUrl: "/assets/creative/video-editing/v01-preview.mp4", software: [], description: "" },
     { id: "ve-v02", title: "Vertical reel 02", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DPtyX0BkqH2/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v02.mp4", instagramUrl: "https://www.instagram.com/reel/DPtyX0BkqH2/", thumbnail: "/assets/creative/video-editing/v02.jpg", previewUrl: "/assets/creative/video-editing/v02-preview.mp4", software: [], description: "" },
     { id: "ve-v03", title: "Vertical reel 03", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DOloVV-kkAs/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v03.mp4", instagramUrl: "https://www.instagram.com/reel/DOloVV-kkAs/", thumbnail: "/assets/creative/video-editing/v03.jpg", previewUrl: "/assets/creative/video-editing/v03-preview.mp4", software: [], description: "" },
     { id: "ve-v04", title: "Vertical reel 04", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DMYDJnxMUJs/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v04.mp4", instagramUrl: "https://www.instagram.com/reel/DMYDJnxMUJs/", thumbnail: "/assets/creative/video-editing/v04.jpg", previewUrl: "/assets/creative/video-editing/v04-preview.mp4", software: [], description: "" },
     { id: "ve-v05", title: "Vertical reel 05", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DMS2GB_z2-r/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v05.mp4", instagramUrl: "https://www.instagram.com/reel/DMS2GB_z2-r/", thumbnail: "/assets/creative/video-editing/v05.jpg", previewUrl: "/assets/creative/video-editing/v05-preview.mp4", software: [], description: "" },
     { id: "ve-v06", title: "Vertical reel 06", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DJ4G-AnTxPM/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v06.mp4", instagramUrl: "https://www.instagram.com/reel/DJ4G-AnTxPM/", thumbnail: "/assets/creative/video-editing/v06.jpg", previewUrl: "/assets/creative/video-editing/v06-preview.mp4", software: [], description: "" },
     { id: "ve-v07", title: "Vertical reel 07", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/DJZGLYDsqoo/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v07.mp4", instagramUrl: "https://www.instagram.com/reel/DJZGLYDsqoo/", thumbnail: "/assets/creative/video-editing/v07.jpg", previewUrl: "/assets/creative/video-editing/v07-preview.mp4", software: [], description: "" },
     { id: "ve-v08", title: "Vertical reel 08", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/C7FdVNSyswo/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v08.mp4", instagramUrl: "https://www.instagram.com/reel/C7FdVNSyswo/", thumbnail: "/assets/creative/video-editing/v08.jpg", previewUrl: "/assets/creative/video-editing/v08-preview.mp4", software: [], description: "" },
     { id: "ve-v09", title: "Vertical reel 09", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
-      videoUrl: "", instagramUrl: "https://www.instagram.com/reel/C69qX4LS7VR/", thumbnail: "", previewUrl: "", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/v09.mp4", instagramUrl: "https://www.instagram.com/reel/C69qX4LS7VR/", thumbnail: "/assets/creative/video-editing/v09.jpg", previewUrl: "/assets/creative/video-editing/v09-preview.mp4", software: [], description: "" },
 
     /* These two samples only appear in "Featured work" (inSection: false keeps them out of Video editing).
        Replace them when you choose real featured pieces. */
