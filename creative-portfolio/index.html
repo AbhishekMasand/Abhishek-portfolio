@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script>
   /* Turn on the motion layer unless the visitor prefers reduced motion.
      Safety net: if motion.js doesn't load, show everything after 2.5s. */
@@ -73,6 +74,13 @@
       <div class="leak leak-a"></div>
       <div class="leak leak-b"></div>
       <div class="grain"></div>
+    </div>
+    <div class="vf" aria-hidden="true">
+      <span class="vf-g"></span><span class="vf-x"></span>
+      <span class="vf-c c-tl"></span><span class="vf-c c-tr"></span><span class="vf-c c-bl"></span><span class="vf-c c-br"></span>
+      <span class="vf-rec"><i></i>REC</span>
+      <span class="vf-tc" id="vf-tc">00:00:00:00</span>
+      <span class="vf-cam">Mr. Shotz cam</span>
     </div>
     <div class="hero-inner">
       <p class="roles">VIDEO EDITOR <span>|</span> PHOTOGRAPHER <span>|</span> VIDEOGRAPHER</p>
@@ -216,5 +224,7 @@
 <script src="data/projects.js"></script>
 <script src="app.js"></script>
 <script src="motion.js"></script>
+<script src="studio.js"></script>
+<script src="shotz-boot.js"></script>
 </body>
 </html>

@@ -36,3 +36,13 @@ In `tools`, set `show: true` for each tool you want listed. No skill levels are 
 
 ## Contact form
 The creative page has an enquiry form that uses Netlify Forms. In Netlify, open the site, go to **Forms**, and make sure form detection is enabled. Submissions then appear there, and you can turn on email notifications.
+
+## Mr. Shotz (the 3D cameraman on the creative page)
+
+- Code: `creative-portfolio/shotz.js` (the character and his scenes) and `shotz-boot.js` (when and where he loads, his lines).
+- His lines per section are in `LINES` at the top of `shotz-boot.js`.
+- He's built in code with Three.js (in `creative-portfolio/vendor/three/`), so there are no model files to manage.
+  He loads only on desktop with a mouse, after the page has settled. Phones, tablets and reduced-motion visitors
+  get his still portrait (`assets/creative/mr-shotz.png`) instead.
+- Upgrading to a Blender model later: export one rigged GLB (under ~2 MB, Draco-compressed) with animation clips
+  named `enter`, `idle`, `walk`, `photo`, `point`, `sit`, `film`, `wave`, then swap it in for the code-built figure.
