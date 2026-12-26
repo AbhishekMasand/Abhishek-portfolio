@@ -206,6 +206,8 @@
       var card = e.target.closest && e.target.closest(".card"); if (!card) return;
       var v = card.querySelector("video[data-src]"); if (!v) return;
       if (!v.src) v.src = v.getAttribute("data-src");
+      if (card.contains(e.relatedTarget)) return; // still inside the same card
+      try { v.currentTime = 0; } catch (err) {} // every hover starts from 0:00
       var p = v.play(); if (p && p.catch) p.catch(function () {});
       card.querySelector(".frame").classList.add("previewing");
     });
