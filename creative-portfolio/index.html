@@ -8,10 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Creative Portfolio, Abhishek Masand">
 <meta property="og:description" content="Stories told through frames: video editing, photography and videography.">
-<meta name="theme-color" content="#0d0a08">
+<meta name="theme-color" content="#1a130f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("am-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script>
@@ -43,6 +44,10 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+  </button>
   <a class="pro-link" href="../#work">Professional work<span class="arr arr-out" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
 </header>
@@ -293,5 +298,18 @@
 <script src="motion.js"></script>
 <script src="studio.js"></script>
 <script src="shotz-boot.js"></script>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme-btn"),meta=document.querySelector('meta[name="theme-color"]');
+  function light(){return root.getAttribute("data-theme")==="light";}
+  function sync(){btn.setAttribute("aria-label",light()?"Switch to dark theme":"Switch to light theme");if(meta)meta.setAttribute("content",light()?"#f6f0e9":"#1a130f");}
+  btn.addEventListener("click",function(){
+    if(light())root.removeAttribute("data-theme");else root.setAttribute("data-theme","light");
+    try{localStorage.setItem("am-theme",light()?"light":"dark")}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
 </body>
 </html>
