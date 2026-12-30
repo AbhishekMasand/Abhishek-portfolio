@@ -10,6 +10,7 @@
 (function () {
   "use strict";
   var LINES = {
+    chalo: "Bag’s packed. Chalo chalein?",
     opening: "Hi, I’m Mr. Shots. I’ll be your little guide today.",
     clients: "On the road. These are the people I’ve shot for.",
     featured: "On location. Start with the favourites.",
@@ -23,7 +24,7 @@
   };
   var POSTER = "../assets/creative/mr-shots.png";
   var POSES = ["welcome", "travel", "location", "action", "shooting", "director", "editing"];
-  var SECTION_POSE = { opening: "welcome", clients: "travel", featured: "location", editing: "action", photography: "shooting", testimonials: "director", craft: "editing", contact: "welcome" };
+  var SECTION_POSE = { opening: "welcome", clients: "travel", featured: "location", editing: "action", photography: "shooting", testimonials: "director", craft: "editing", contact: "welcome", chalo: "travel" };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
