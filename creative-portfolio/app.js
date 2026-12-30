@@ -93,6 +93,15 @@
       '<span class="cap"><b>' + esc(item.title) + "</b><span>" + esc(item.subcategory) + "</span></span></button>";
   }
 
+  var IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>';
+  // Every viewer credits the page the work belongs to.
+  function brandLink(item) {
+    var cc = item && item.category === "Chalo Chalein";
+    var url = cc ? "https://www.instagram.com/chalochaleinyaar/" : "https://www.instagram.com/am_shotz_/";
+    var handle = cc ? "@chalochaleinyaar" : "@am_shotz_";
+    return '<a class="brand-ig' + (cc ? " is-cc" : "") + '" href="' + url + '" target="_blank" rel="noopener" aria-label="More on Instagram, ' + handle + '">' + IG_SVG + "<span>More on <b>" + handle + "</b></span></a>";
+  }
+
   var byId = {};
   ["videoEditing", "photography", "videography", "chaloReels"].forEach(function (k) {
     (D[k] || []).forEach(function (it) { byId[it.id] = it; });
@@ -104,7 +113,6 @@
     var grid = $("featured-grid");
     if (!list.length) { $("featured").hidden = true; return; }
     var IG_URL = "https://www.instagram.com/am_shotz_/";
-    var IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>';
     grid.innerHTML = list.map(function (it) {
       var photo = it.category === "Photography";
       var tag = photo ? it.subcategory : ((it.tags && it.tags[0]) || it.subcategory || it.category);
@@ -412,6 +420,7 @@
     $("modal-desc").textContent = item.description || "";
     $("modal-sw").textContent = (item.software && item.software.length) ? "Made with " + item.software.join(", ") : "";
     if (ig && item.videoUrl) $("modal-sw").insertAdjacentHTML("beforeend", '<a class="ig-open" href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>');
+    $("modal-sw").insertAdjacentHTML("beforeend", brandLink(item));
     openDialog(modal, modal.querySelector(".modal-x"));
   }
   function closeVideo() { $("modal-media").innerHTML = ""; closeDialog(modal); }
@@ -432,7 +441,7 @@
     $("lb-img").innerHTML = src
       ? '<img src="' + esc(src) + '" alt="' + esc(it.title) + '">'
       : '<div class="frame" style="--ar:' + ar + '">' + placeholder(it) + (it.placeholder ? '<span class="tag-sample">Sample</span>' : "") + "</div>";
-    $("lb-cap").innerHTML = "<b>" + esc(it.title) + "</b>" + esc(it.subcategory) + " &nbsp; " + (lbIndex + 1) + " of " + lbList.length;
+    $("lb-cap").innerHTML = "<span><b>" + esc(it.title) + "</b>" + esc(it.subcategory) + " &nbsp; " + (lbIndex + 1) + " of " + lbList.length + "</span>" + brandLink(it);
     var many = lbList.length > 1;
     lb.querySelector(".lb-prev").hidden = !many; lb.querySelector(".lb-next").hidden = !many;
   }
