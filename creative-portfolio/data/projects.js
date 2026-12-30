@@ -52,7 +52,7 @@ window.CREATIVE_DATA = {
   },
 
   /*
-    SELECTED CLIENTS & COLLABORATIONS
+    THE CALL SHEET (clients and collaborations)
     - Order in the list = order on the page.
     - instagram: full profile link, or "" to show the name without a link.
     - logo: optional path to a logo image (SVG or transparent PNG), e.g.

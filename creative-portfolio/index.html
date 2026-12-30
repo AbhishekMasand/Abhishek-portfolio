@@ -9,6 +9,9 @@
 <meta property="og:title" content="Creative Portfolio, Abhishek Masand">
 <meta property="og:description" content="Stories told through frames: video editing, photography and videography.">
 <meta name="theme-color" content="#1a130f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,10 +47,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-  <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
-    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-  </button>
+  <button class="lamp" id="theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 40 70" aria-hidden="true"><defs><radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g class="lamp-swing"><line class="lamp-cord" x1="20" y1="0" x2="20" y2="15"/><ellipse class="lamp-glow" cx="20" cy="40" rx="19" ry="15"/><rect class="lamp-cap" x="17" y="13" width="6" height="4" rx="1.2"/><path class="lamp-shade" d="M9.5 30C10 21 14 16.5 20 16.5S30 21 30.5 30Z"/><circle class="lamp-bulb" cx="20" cy="31" r="3.3"/><g class="lamp-pull"><line class="lamp-chain" x1="26" y1="29" x2="26" y2="49"/><circle class="lamp-knob" cx="26" cy="52" r="3"/></g></g></svg></button>
   <a class="pro-link" href="../#work">Professional work<span class="arr arr-out" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
 </header>
@@ -301,12 +301,16 @@
   var root=document.documentElement,btn=document.getElementById("theme-btn"),meta=document.querySelector('meta[name="theme-color"]');
   function light(){return root.getAttribute("data-theme")==="light";}
   function sync(){btn.setAttribute("aria-label",light()?"Switch to dark theme":"Switch to light theme");if(meta)meta.setAttribute("content",light()?"#f6f0e9":"#1a130f");}
+  function lampPull(btn,isOn){
+    btn.classList.add("pulling");
+    setTimeout(function(){btn.classList.remove("pulling");btn.classList.remove("swing");void btn.offsetWidth;btn.classList.add("swing");btn.classList.toggle("on",isOn());},140);
+  }
   btn.addEventListener("click",function(){
     if(light())root.removeAttribute("data-theme");else root.setAttribute("data-theme","light");
     try{localStorage.setItem("am-theme",light()?"light":"dark")}catch(e){}
-    sync();
+    sync(); lampPull(btn,light);
   });
-  sync();
+  sync(); btn.classList.toggle("on",light());
 })();
 </script>
 </body>
