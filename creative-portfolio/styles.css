@@ -827,3 +827,33 @@ body.has-shotz .vf-cam{display:none}
 [data-theme="light"] .bar .back,[data-theme="light"] .bar .pro-link,[data-theme="light"] .bar .menu-btn,[data-theme="light"] .bar .theme-btn{background:rgba(255,250,245,.82);border-color:rgba(42,29,22,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 [data-theme="light"] .dc{background:linear-gradient(180deg,rgba(255,250,245,.9),rgba(236,227,217,.55));border-color:rgba(42,29,22,.09)}
 [data-theme="light"] .shotz-say{box-shadow:0 12px 30px rgba(42,29,22,.25)}
+
+/* ---------- The Call Sheet: clients as clapperboards ---------- */
+.clients{border:0;column-gap:clamp(14px,1.8vw,22px);row-gap:clamp(34px,3.6vw,44px);padding-top:30px}
+.clients li{border:0}
+.slate{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-height:0;padding:0;border-radius:14px;background:var(--bg2);border:1px solid rgba(var(--ink-rgb),.1);overflow:visible;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .45s ease}
+.slate::before{border-radius:14px}
+.slate-clap{position:relative;z-index:2;display:block;height:26px;margin:-1px -1px 0;border-radius:10px 10px 3px 3px;background:repeating-linear-gradient(-55deg,rgb(var(--ink-rgb)) 0 13px,var(--slate) 13px 26px);transform-origin:8px 100%;transform:rotate(-5deg) translateY(-2px);transition:transform .35s cubic-bezier(.6,-0.4,.3,1.6);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.slate-hinge{display:block;height:12px;margin:0 -1px;background:repeating-linear-gradient(-55deg,var(--slate) 0 13px,rgb(var(--ink-rgb)) 13px 26px);opacity:.9}
+.slate-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 18px}
+.slate-meta{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;color:var(--dim);font-variant-numeric:tabular-nums;border-bottom:1px dashed rgba(var(--ink-rgb),.14);padding-bottom:9px;margin-bottom:4px}
+.slate-meta b{color:var(--slate);font-weight:700;margin-left:3px}
+.slate .cl-name{font-size:clamp(1.15rem,1.6vw,1.4rem);opacity:1}
+.slate-ig{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.8rem;color:var(--muted);transition:color .3s ease}
+.slate-ig svg{width:14px;height:14px}
+.slate .cl-ig{display:none}
+a.slate:hover,a.slate:focus-visible{transform:translateY(-4px) rotate(-.4deg);border-color:color-mix(in srgb,var(--slate) 60%,transparent);box-shadow:0 22px 40px -26px color-mix(in srgb,var(--slate) 70%,transparent)}
+a.slate:hover .slate-clap,a.slate:focus-visible .slate-clap{transform:none}
+a.slate:hover .slate-ig,a.slate:focus-visible .slate-ig{color:var(--slate)}
+a.slate:hover .cl-name,a.slate:focus-visible .cl-name{color:var(--ink)}
+@media (max-width:900px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.slate-body{padding:14px}.slate .cl-name{font-size:1.05rem}.slate-meta{font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){.slate,.slate-clap{transition:none}}
+
+/* View more under the Chalo reels, and the AMshotz banner tone */
+.cc-more{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-weight:600;font-size:.92rem;color:var(--hue);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--hue) 40%,transparent);padding-bottom:2px}
+.cc-more svg{width:15px;height:15px;transition:transform .3s ease}
+.cc-more:hover svg{transform:translate(2px,-2px)}
+.am-cta{--hue:#ec6a2c}
+.am-reel{animation:reelSpin 14s linear infinite}
+@keyframes reelSpin{to{rotate:360deg}}

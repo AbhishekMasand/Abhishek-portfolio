@@ -352,15 +352,22 @@
   function renderClients() {
     var list = D.clients || [], box = $("clients-list");
     if (!list.length) { $("clients").hidden = true; return; }
-    box.innerHTML = list.map(function (c) {
+    var TONES = ["#ec6a2c", "#3fb3a5", "#e9b04a"];
+    box.innerHTML = list.map(function (c, i) {
       var url = safeUrl(c.instagram);
+      var handle = url ? "@" + url.replace(/\/+$/, "").split("/").pop() : "";
+      var n = ("0" + (i + 1)).slice(-2);
       var brand = c.logo
         ? '<img class="cl-logo" src="' + esc(c.logo) + '" alt="' + esc(c.name) + '" loading="lazy" decoding="async">'
         : '<span class="cl-name">' + esc(c.name) + "</span>";
-      var inner = brand + '<span class="cl-cat">' + esc(c.category) + "</span>" + (url ? '<span class="cl-ig">' + IG + "</span>" : "");
+      var inner = '<span class="slate-clap" aria-hidden="true"></span><span class="slate-hinge" aria-hidden="true"></span>' +
+        '<span class="slate-body"><span class="slate-meta"><span>Scene <b>' + n + '</b></span><span>Take <b>1</b></span></span>' +
+        brand + '<span class="cl-cat">' + esc(c.category) + "</span>" +
+        (url ? '<span class="slate-ig">' + IG + esc(handle) + "</span>" : "") + "</span>";
+      var style = ' style="--slate:' + TONES[i % TONES.length] + '"';
       return url
-        ? '<li><a class="client" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c.name) + ", " + esc(c.category) + ', opens Instagram in a new tab">' + inner + "</a></li>"
-        : '<li><div class="client">' + inner + "</div></li>";
+        ? '<li><a class="client slate"' + style + ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c.name) + ", " + esc(c.category) + ', opens Instagram in a new tab">' + inner + "</a></li>"
+        : '<li><div class="client slate"' + style + ">" + inner + "</div></li>";
     }).join("");
   }
 
