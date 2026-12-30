@@ -718,3 +718,15 @@ body.has-shotz .vf-cam{display:none}
 @media (max-width:1180px) and (min-width:901px){.own-logo-wide{width:170px}}
 @media (max-width:560px){.own-card{flex-direction:column;align-items:flex-start;gap:16px;padding:16px}.own-logo{width:104px;height:104px}.own-logo-wide{width:100%;height:104px;padding:0 22px}.own-logo-wide img{max-width:320px}}
 @media (prefers-reduced-motion:reduce){.own-card,.own-handle svg{transition:none}.own-card:hover{transform:none}}
+
+/* follow on Instagram, under the reels */
+.ig-more{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--line)}
+.ig-more p{margin:0;color:var(--muted);font-size:.95rem}
+.ig-follow{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:var(--accent);color:#1a120d;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.ig-follow svg{width:18px;height:18px;flex:none}
+.ig-follow .ig-arr{width:15px;height:15px;transition:transform .35s ease}
+.ig-follow:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.ig-follow:hover .ig-arr{transform:translate(2px,-2px)}
+.ig-follow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:560px){.ig-more{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.ig-follow,.ig-follow .ig-arr{transition:none}.ig-follow:hover{transform:none}}
