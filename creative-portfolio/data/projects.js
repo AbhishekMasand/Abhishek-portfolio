@@ -119,7 +119,7 @@ window.CREATIVE_DATA = {
 
   videoEditing: [
     { id: "ve-h01", tags: ["Cinematic Films"], prominent: true, title: "The mountain ride", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
-      videoUrl: "/assets/creative/video-editing/h01.mp4", instagramUrl: "https://www.instagram.com/reel/DSue1PwCO_4/", thumbnail: "/assets/creative/video-editing/h01.jpg", previewUrl: "/assets/creative/video-editing/h01-preview.mp4", software: [], description: "" },
+      videoUrl: "/assets/creative/video-editing/h01.mp4", instagramUrl: "https://www.instagram.com/reel/DSue1PwCO_4/", thumbnail: "/assets/creative/video-editing/h01.jpg", previewUrl: "/assets/creative/video-editing/h01-preview.mp4", software: [], featured: true, description: "A motorcycle ride through the mountains, cut as a short cinematic film." },
     { id: "ve-h02", tags: ["Cinematic Films"], prominent: true, title: "Red room", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
       videoUrl: "/assets/creative/video-editing/h02.mp4", instagramUrl: "https://www.instagram.com/reel/DWectWuEqQG/", thumbnail: "/assets/creative/video-editing/h02.jpg", previewUrl: "/assets/creative/video-editing/h02-preview.mp4", software: [], description: "" },
     { id: "ve-h03", tags: ["Cinematic Films"], prominent: true, title: "Into the snow peaks", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
@@ -153,12 +153,12 @@ window.CREATIVE_DATA = {
 
     /* These two samples only appear in "Featured work" (inSection: false keeps them out of Video editing).
        Replace them when you choose real featured pieces. */
-    { id: "ve-1", title: "Travel reel", category: "Video Editing", subcategory: "Instagram Reels", aspect: "9:16",
-      thumbnail: "", videoUrl: "", previewUrl: "", software: [], featured: true, inSection: false, placeholder: true,
-      description: "Placeholder. A fast-paced vertical reel cut to music." },
-    { id: "ve-2", title: "Cinematic edit", category: "Video Editing", subcategory: "Cinematic Edits", aspect: "16:9",
-      thumbnail: "", videoUrl: "", previewUrl: "", software: [], featured: true, inSection: false, placeholder: true,
-      description: "Placeholder. A mood-driven edit with colour grading and sound design." }
+    { id: "ve-f01", tags: ["Reels & Social"], title: "Rajasthan, Royal Aura", category: "Video Editing", subcategory: "Travel reel", aspect: "9:16",
+      videoUrl: "/assets/creative/video-editing/f01.mp4", thumbnail: "/assets/creative/video-editing/f01.jpg", previewUrl: "/assets/creative/video-editing/f01-preview.mp4",
+      software: [], featured: true, inSection: false, description: "Palaces, forts and open land across Rajasthan, cut into one quick reel." },
+    { id: "ve-f02", tags: ["Reels & Social"], title: "AA23, recreated with AI", category: "Video Editing", subcategory: "AI edit", aspect: "9:16",
+      videoUrl: "/assets/creative/video-editing/f02.mp4", thumbnail: "/assets/creative/video-editing/f02.jpg", previewUrl: "/assets/creative/video-editing/f02-preview.mp4",
+      software: [], featured: true, inSection: false, description: "Fire titles, sunsets and horses, built with AI and edited to the beat. Turn your phone sideways for this one." }
   ],
 
   /* PHOTOGRAPHY: image = full size for the viewer, thumbnail = the smaller grid copy.
@@ -178,7 +178,7 @@ window.CREATIVE_DATA = {
 
   videography: [
     { id: "vg-1", title: "Golden hour shoot", category: "Videography", subcategory: "Cinematic Shoots", aspect: "16:9",
-      thumbnail: "", videoUrl: "", previewUrl: "", software: [], featured: true, placeholder: true,
+      thumbnail: "", videoUrl: "", previewUrl: "", software: [], featured: false, placeholder: true,
       description: "Placeholder. A cinematic shoot planned around natural light." },
     { id: "vg-2", title: "Hills travel film", category: "Videography", subcategory: "Travel Films", aspect: "16:9",
       thumbnail: "", videoUrl: "", previewUrl: "", software: [], featured: false, placeholder: true,

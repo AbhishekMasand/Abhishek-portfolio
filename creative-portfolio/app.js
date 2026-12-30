@@ -80,7 +80,7 @@
 
   /* ---------- Cards ---------- */
   function videoCard(item, aspect, num) {
-    var ig = !!item.instagramUrl;
+    var ig = !!(item.instagramUrl || item.videoUrl);
     return '<button class="card" type="button" data-kind="video" data-id="' + esc(item.id) + '" data-orient="' + (item.aspect === "9:16" ? "v" : "h") + '" aria-label="Play ' + esc(item.title) + '">' +
       frame(item, { aspect: aspect, play: true, preview: true, num: num }) +
       '<div class="meta"><div><p class="cat">' + esc((item.tags && item.tags[0]) || item.subcategory || item.category) + "</p><h3>" + esc(item.title) + "</h3>" + (item.description ? "<p>" + esc(item.description) + "</p>" : "") + '</div><span class="view">' + (ig ? "Play reel" : "View project") + "</span></div></button>";
