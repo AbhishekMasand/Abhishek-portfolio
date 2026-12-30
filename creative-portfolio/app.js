@@ -94,7 +94,7 @@
   }
 
   var byId = {};
-  ["videoEditing", "photography", "videography"].forEach(function (k) {
+  ["videoEditing", "photography", "videography", "chaloReels"].forEach(function (k) {
     (D[k] || []).forEach(function (it) { byId[it.id] = it; });
   });
 
@@ -494,6 +494,10 @@
   renderHero();
   renderClients();
   renderFeatured();
+  (function renderChalo() {
+    var box = $("cc-reels"); if (!box || !(D.chaloReels || []).length) return;
+    box.innerHTML = D.chaloReels.map(function (it) { return videoCard(it, "9/16"); }).join("");
+  })();
   var usedCats = (D.videoEditingCategories || []).filter(function (c) {
     return (D.videoEditing || []).some(function (i) { return i.inSection !== false && (i.tags || []).indexOf(c) > -1; });
   });

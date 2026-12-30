@@ -161,6 +161,22 @@ window.CREATIVE_DATA = {
       software: [], featured: true, inSection: false, description: "Fire titles, sunsets and horses, built with AI and edited to the beat. Turn your phone sideways for this one." }
   ],
 
+  /* CHALO CHALEIN reels (shown in the Chalo Chalein section).
+     tags[0] is the label: "The big trips", "Around your city" or "Secret spots".
+     Add an instagramUrl to show a "Watch on Instagram" link in the player. */
+  chaloReels: [
+    { id: "cc-01", tags: ["The big trips"], title: "Triund, the 3-day plan", category: "Chalo Chalein", subcategory: "The big trips", aspect: "9:16",
+      videoUrl: "/assets/creative/chalo/c01.mp4", thumbnail: "/assets/creative/chalo/c01.jpg", previewUrl: "/assets/creative/chalo/c01-preview.mp4", instagramUrl: "", description: "The exact itinerary, from getting there to the trek down." },
+    { id: "cc-02", tags: ["Around your city"], title: "Akura’s Coffee Shop", category: "Chalo Chalein", subcategory: "Around your city", aspect: "9:16",
+      videoUrl: "/assets/creative/chalo/c02.mp4", thumbnail: "/assets/creative/chalo/c02.jpg", previewUrl: "/assets/creative/chalo/c02-preview.mp4", instagramUrl: "", description: "A café that’s more than just coffee, at M3M Urbana." },
+    { id: "cc-03", tags: ["Around your city"], title: "The Belgian Fries Co", category: "Chalo Chalein", subcategory: "Around your city", aspect: "9:16",
+      videoUrl: "/assets/creative/chalo/c03.mp4", thumbnail: "/assets/creative/chalo/c03.jpg", previewUrl: "/assets/creative/chalo/c03-preview.mp4", instagramUrl: "", description: "Accidentally found the best fries spot in Delhi." },
+    { id: "cc-04", tags: ["Secret spots"], title: "A Korean café in Bir", category: "Chalo Chalein", subcategory: "Secret spots", aspect: "9:16",
+      videoUrl: "/assets/creative/chalo/c04.mp4", thumbnail: "/assets/creative/chalo/c04.jpg", previewUrl: "/assets/creative/chalo/c04-preview.mp4", instagramUrl: "", description: "Stumbled on it while exploring Bir. One of the best finds of the trip." },
+    { id: "cc-05", tags: ["Around your city"], title: "Ate Café", category: "Chalo Chalein", subcategory: "Around your city", aspect: "9:16",
+      videoUrl: "/assets/creative/chalo/c05.mp4", thumbnail: "/assets/creative/chalo/c05.jpg", previewUrl: "/assets/creative/chalo/c05-preview.mp4", instagramUrl: "", description: "A new Delhi spot for good coffee and even better chit-chat." }
+  ],
+
   /* PHOTOGRAPHY: image = full size for the viewer, thumbnail = the smaller grid copy.
      Titles are editable; filters with no photos stay hidden. */
   photography: [
