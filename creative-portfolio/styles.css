@@ -730,3 +730,17 @@ body.has-shotz .vf-cam{display:none}
 .ig-follow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:560px){.ig-more{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.ig-follow,.ig-follow .ig-arr{transition:none}.ig-follow:hover{transform:none}}
+
+/* featured: the card opens the piece, the links below lead on */
+.feat-card{cursor:default}
+.feat-open{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.feat-open:focus-visible{outline:2px solid var(--hue,var(--accent));outline-offset:6px;border-radius:14px}
+.feat-open:focus-visible .meta h3{background-size:100% 1px;translate:6px 0}
+.feat-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:12px 2px 0}
+.feat-links .view{margin-top:0;text-decoration:none}
+.feat-links .view:hover,.feat-links .view:focus-visible{background-size:100% 1px,100% 1px;color:var(--hue)}
+.feat-card:hover .feat-links .view{background-size:0 1px,100% 1px;color:var(--ink)}
+.feat-card .feat-links .view:hover{background-size:100% 1px,100% 1px;color:var(--hue)}
+.feat-ig{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color .3s ease}
+.feat-ig svg{width:15px;height:15px;flex:none}
+.feat-ig:hover,.feat-ig:focus-visible{color:var(--hue,var(--accent))}

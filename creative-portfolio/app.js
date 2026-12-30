@@ -103,12 +103,18 @@
     var list = [].concat(D.videography || [], D.videoEditing || [], D.photography || []).filter(function (i) { return i.featured; });
     var grid = $("featured-grid");
     if (!list.length) { $("featured").hidden = true; return; }
+    var IG_URL = "https://www.instagram.com/am_shotz_/";
+    var IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>';
     grid.innerHTML = list.map(function (it) {
-      if (it.category === "Photography") {
-        return '<button class="card" type="button" data-kind="photo" data-id="' + esc(it.id) + '" aria-label="Open photo: ' + esc(it.title) + '">' + frame(it) +
-          '<div class="meta"><div><p class="cat">' + esc(it.subcategory) + "</p><h3>" + esc(it.title) + "</h3><p>" + esc(it.description) + '</p></div><span class="view">View photo</span></div></button>';
-      }
-      return videoCard(it);
+      var photo = it.category === "Photography";
+      var tag = photo ? it.subcategory : ((it.tags && it.tags[0]) || it.subcategory || it.category);
+      var opts = photo ? {} : { play: true, preview: true };
+      return '<div class="card feat-card">' +
+        '<button class="feat-open" type="button" data-kind="' + (photo ? "photo" : "video") + '" data-id="' + esc(it.id) + '"' + (photo ? "" : ' data-orient="' + (it.aspect === "9:16" ? "v" : "h") + '"') +
+        ' aria-label="' + (photo ? "Open photo: " : "Play ") + esc(it.title) + '">' + frame(it, opts) +
+        '<div class="meta"><div><p class="cat">' + esc(tag) + "</p><h3>" + esc(it.title) + "</h3>" + (it.description ? "<p>" + esc(it.description) + "</p>" : "") + "</div></div></button>" +
+        '<div class="feat-links"><a class="view" href="' + (photo ? "#photography" : "#editing") + '">View more ' + (photo ? "photos" : "films") + "</a>" +
+        '<a class="feat-ig" href="' + IG_URL + '" target="_blank" rel="noopener" aria-label="AMshotz on Instagram, @am_shotz_">' + IG_SVG + "@am_shotz_</a></div></div>";
     }).join("");
   }
 
