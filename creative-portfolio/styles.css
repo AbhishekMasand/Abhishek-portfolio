@@ -17,10 +17,11 @@
   --r:14px; --wrap:1240px; --pad:clamp(20px,4vw,48px);
   --hue:var(--accent); --tint:#ec6a2c;
   color-scheme:dark;
-  --page-bg:radial-gradient(1100px 720px at 100% 0%,rgba(63,179,165,.11),transparent 62%),
-    radial-gradient(900px 700px at 0% 42%,rgba(236,106,44,.10),transparent 62%),
-    radial-gradient(1000px 760px at 78% 100%,rgba(63,179,165,.08),transparent 62%),
-    linear-gradient(180deg,#1c1511 0%,#1a130f 48%,#141615 100%);
+  --page-bg:radial-gradient(130% 55% at 50% 118%,rgba(236,106,44,.30),transparent 68%),
+    radial-gradient(70% 45% at 8% 108%,rgba(63,179,165,.26),transparent 70%),
+    radial-gradient(60% 40% at 96% 110%,rgba(63,179,165,.18),transparent 70%),
+    radial-gradient(900px 600px at 100% -10%,rgba(63,179,165,.07),transparent 65%),
+    linear-gradient(0deg,#112220 0%,#161714 38%,#1a1410 70%,#1b1410 100%);
 }
 @property --tint{syntax:"<color>";inherits:true;initial-value:#ec6a2c}
 html{transition:--tint 1.4s ease}
@@ -808,10 +809,10 @@ body.has-shotz .vf-cam{display:none}
 [data-theme="light"]{
   --bg:#f6f0e9; --bg2:#fffaf5; --bg3:#ece3d9; --ink:#2a1d16; --muted:#6b5d54; --dim:#998a7f; --line:#e1d6ca;
   --ink-rgb:42,29,22; --bg-rgb:246,240,233; color-scheme:light;
-  --page-bg:radial-gradient(1100px 720px at 100% 0%,rgba(63,179,165,.14),transparent 62%),
-    radial-gradient(900px 700px at 0% 42%,rgba(236,106,44,.12),transparent 62%),
-    radial-gradient(1000px 760px at 78% 100%,rgba(63,179,165,.10),transparent 62%),
-    linear-gradient(180deg,#fbf6f0 0%,#f6f0e9 50%,#eef2ef 100%);
+  --page-bg:radial-gradient(130% 55% at 50% 118%,rgba(236,106,44,.24),transparent 68%),
+    radial-gradient(70% 45% at 8% 108%,rgba(63,179,165,.24),transparent 70%),
+    radial-gradient(60% 40% at 96% 110%,rgba(63,179,165,.16),transparent 70%),
+    linear-gradient(0deg,#e3efea 0%,#f3eee7 40%,#f9f4ee 75%,#fbf7f2 100%);
 }
 [data-theme="light"] body::after{opacity:.025}
 /* the opening frame, the player and the photo viewer stay a dark screening room */
