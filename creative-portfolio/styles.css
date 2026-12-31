@@ -935,3 +935,31 @@ main{overflow-x:clip}
 .tk-static .tk-card{width:auto;padding:0}
 @media (max-width:760px){.tk-tag{left:var(--pad)}.tk-card{width:min(78vw,300px)}.tk-row[data-dir="rtl"] .tk-card{width:min(70vw,280px)}.tk-row{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent)}}
 @media (prefers-reduced-motion:reduce){.tk-tag i{animation:none}.tk-card figure{transition:none}}
+
+/* ---------- Hero: full banner, flying birds, embers, pointer depth ---------- */
+@media (min-width:1024px){.hero-media .hero-banner{inset:0 clamp(0px,2.6vw,56px) 0 auto;min-width:0}}
+@keyframes heroDrift{from{transform:scale(1.035);opacity:.6}to{transform:scale(1);opacity:1}}
+html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;transform-origin:85% 55%}
+.hero-banner{translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -8px)}
+.hero-inner{translate:calc(var(--px,0) * 7px) calc(var(--py,0) * 4px)}
+.birds,.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.birds{z-index:1;translate:calc(var(--px,0) * -30px) calc(var(--py,0) * -14px)}
+.bird{position:absolute;left:0;top:var(--y);width:34px;height:14px;color:#1b110c;filter:blur(var(--b));animation:birdFly var(--d) linear var(--t) infinite}
+.bird-w{display:block;width:100%;height:100%;animation:birdBob calc(var(--d) / 6) ease-in-out var(--t) infinite alternate}
+.bird svg{display:block;width:100%;height:100%;fill:currentColor;transform-origin:50% 70%;animation:birdFlap var(--f) ease-in-out infinite alternate}
+@keyframes birdFly{from{transform:translate3d(104vw,0,0) scale(var(--s))}to{transform:translate3d(-8vw,-7vh,0) scale(var(--s))}}
+@keyframes birdBob{from{translate:0 -6px}to{translate:0 6px}}
+@keyframes birdFlap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+.embers{z-index:1;translate:calc(var(--px,0) * -20px) 0}
+.embers i{position:absolute;bottom:-4%;left:var(--x);width:calc(4px * var(--z));height:calc(4px * var(--z));border-radius:50%;background:#ff8a3d;box-shadow:0 0 8px 2px rgba(255,120,50,.55);opacity:0;animation:emberRise var(--d) ease-in var(--t) infinite}
+@keyframes emberRise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.85}70%{opacity:.5}100%{transform:translate3d(-60px,-62vh,0);opacity:0}}
+@media (max-width:760px){.bird{width:24px;height:10px}.embers i:nth-child(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){.birds,.embers{display:none}}
+/* Mr. Shots waits off stage while the hero is in view */
+.shotz{transition:opacity .6s ease,bottom .5s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.shotz.ready.off-stage{opacity:0;transform:translateY(26px);pointer-events:none}
+.shotz.off-stage .shotz-hit,.shotz.off-stage .shotz-hide{pointer-events:none}
+@media (min-width:1024px){.hero-media .hero-banner{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 95%,transparent 100%)}}
+.bird{width:48px;height:20px;color:#140b07}
+@keyframes birdFly{0%{transform:translate3d(100vw,0,0) scale(var(--s));opacity:0}6%{opacity:1}80%{opacity:1}100%{transform:translate3d(38vw,-9vh,0) scale(var(--s));opacity:0}}
+@media (max-width:760px){.bird{width:30px;height:12px}@keyframes birdFly{0%{transform:translate3d(100vw,0,0) scale(var(--s));opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(-10vw,-7vh,0) scale(var(--s));opacity:0}}}

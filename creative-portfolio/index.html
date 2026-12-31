@@ -78,6 +78,8 @@
         <source type="image/webp" srcset="../assets/creative/hero/hero-banner-960.webp 960w, ../assets/creative/hero/hero-banner.webp 1671w" sizes="100vw">
         <img class="hero-banner" src="../assets/creative/hero/hero-banner.jpg" srcset="../assets/creative/hero/hero-banner-960.jpg 960w, ../assets/creative/hero/hero-banner.jpg 1671w" sizes="100vw" alt="" width="1671" height="941" fetchpriority="high" decoding="async">
       </picture>
+      <div class="birds" aria-hidden="true"><span class="bird" style="--y:14%;--s:1.0;--d:26s;--t:-4s;--b:0px;--f:0.42s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:18%;--s:0.75;--d:26s;--t:-5.2s;--b:0px;--f:0.38s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:11%;--s:0.6;--d:26s;--t:-6.1s;--b:0.4px;--f:0.36s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:23%;--s:0.5;--d:34s;--t:-14s;--b:0.8px;--f:0.34s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:9%;--s:0.42;--d:38s;--t:-25s;--b:1.2px;--f:0.32s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:28%;--s:1.25;--d:22s;--t:-17s;--b:0px;--f:0.46s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span><span class="bird" style="--y:30%;--s:0.9;--d:22s;--t:-18.4s;--b:0px;--f:0.4s"><span class="bird-w"><svg viewBox="0 0 40 16"><path d="M0 7.5C7 1.5 13 2 20 9 27 2 33 1.5 40 7.5 33 5 27 6.5 20 12.5 13 6.5 7 5 0 7.5Z"/></svg></span></span></div>
+      <div class="embers" aria-hidden="true"><i style="--x:58%;--d:9s;--t:-1s;--z:1"></i><i style="--x:64%;--d:11s;--t:-4s;--z:0.7"></i><i style="--x:71%;--d:8s;--t:-6s;--z:1.2"></i><i style="--x:77%;--d:12s;--t:-2s;--z:0.8"></i><i style="--x:83%;--d:10s;--t:-7s;--z:1"></i><i style="--x:68%;--d:13s;--t:-9s;--z:0.6"></i><i style="--x:88%;--d:9s;--t:-3s;--z:0.9"></i><i style="--x:61%;--d:12s;--t:-10s;--z:0.7"></i></div>
       <div class="leak leak-a"></div>
       <div class="leak leak-b"></div>
       <div class="grain"></div>
@@ -304,6 +306,18 @@
 <script src="motion.js"></script>
 <script src="studio.js"></script>
 <script src="shotz-boot.js"></script>
+<script>
+/* Hero depth: banner, birds and headline drift by different amounts with the pointer */
+(function(){
+  var hero=document.querySelector(".hero");
+  if(!hero||!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var tx=0,ty=0,x=0,y=0,raf=0;
+  function tick(){x+=(tx-x)*.07;y+=(ty-y)*.07;hero.style.setProperty("--px",x.toFixed(3));hero.style.setProperty("--py",y.toFixed(3));
+    raf=(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)?requestAnimationFrame(tick):0;}
+  hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(tick);});
+  hero.addEventListener("pointerleave",function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick);});
+})();
+</script>
 <script>
 (function(){
   var root=document.documentElement,btn=document.getElementById("theme-btn"),meta=document.querySelector('meta[name="theme-color"]');

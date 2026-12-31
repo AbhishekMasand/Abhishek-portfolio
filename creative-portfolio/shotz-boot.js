@@ -12,7 +12,7 @@
   var LINES = {
     chalo: "Bag’s packed. Chalo chalein?",
     opening: "Hi, I’m Mr. Shots. I’ll be your little guide today.",
-    clients: "On the road. These are the people I’ve shot for.",
+    clients: "Hi, I’m Mr. Shots! These are the people I’ve shot for.",
     featured: "On location. Start with the favourites.",
     editing: "Action! Then straight into the edit.",
     photography: "Hold still… got it.",
@@ -97,12 +97,14 @@
   var said = {};
   document.addEventListener("cp:section", function (e) {
     section = e.detail.id;
+    // the hero banner already shows him, so the mini version waits for the next section
+    stage.classList.toggle("off-stage", section === "opening");
     if (api) {
       api.setState(section);
       var hue = getComputedStyle(document.getElementById(section === "opening" ? "clients" : section) || document.body).getPropertyValue("--hue").trim();
       if (hue) api.setTint(hue);
     }
-    if (desktop && !stage.hidden && !said[section]) { said[section] = 1; speak(section); }
+    if (desktop && !stage.hidden && section !== "opening" && !said[section]) { said[section] = 1; speak(section); }
   });
 
   /* ---------- Step aside over content ----------
@@ -168,7 +170,7 @@
     api.setState(section);
     if (stage.hidden) api.pause();
     sync(); requestShy();
-    setTimeout(function () { if (!said.opening && section === "opening") { said.opening = 1; speak("opening"); } }, 1800);
+    stage.classList.toggle("off-stage", section === "opening");
   }
   if (desktop && !live) {
     var imgsReady = function () { ready(mountSprites()); };
