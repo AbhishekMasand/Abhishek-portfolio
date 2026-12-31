@@ -479,7 +479,7 @@
   modal.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeVideo(); });
   modal.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); trap(modal, e); });
 
-  $("play-reel").addEventListener("click", function () {
+  if ($("play-reel")) $("play-reel").addEventListener("click", function () {
     var s = D.showreel || {};
     openVideo({ title: "Showreel", category: "Showreel", subcategory: "", aspect: "16:9", videoUrl: s.videoUrl, description: s.videoUrl ? "" : "My showreel is being put together. In the meantime, explore the work below." });
   });
