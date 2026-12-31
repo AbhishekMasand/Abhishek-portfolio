@@ -624,6 +624,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .lamp.pulling .lamp-pull{transform:translateY(9px);transition-duration:.12s}
 .lamp:focus-visible{outline:2px solid #3fb3a5;outline-offset:-2px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){.lamp.swing .lamp-swing{animation:none}.lamp-pull,.lamp-bulb,.lamp-glow{transition:none}}
+.plan{position:relative}
+.plan-detail .step-no{display:block;margin-bottom:8px;font-size:.78rem;font-weight:600;color:var(--teal)}
+.plan::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;border-radius:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);opacity:.85}
+.plan.tick::after{animation:planTick 2.2s linear forwards}
+@keyframes planTick{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.plan::after{display:none}}
+.stop .pin{padding:0;line-height:1;transform:none;font-variant-numeric:tabular-nums}
+.stop .pin:hover{transform:none}
 </style>
 </head>
 <body>
@@ -754,7 +762,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <section class="block" id="approach" aria-labelledby="approach-title">
     <div class="sec-head">
       <h2 id="approach-title">How I run a campaign</h2>
-      <p>Six steps, each with a real example from my work. Pick a step to see what I did.</p>
+      <p>Six steps I follow on every campaign. Hover over the plan to walk through them.</p>
     </div>
     <div class="plan">
       <div class="gantt">
@@ -950,12 +958,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 /* Project plan chart */
 (function(){
   var P=[
-    {n:'Understand',s:0,w:1.2,t:'Find out who actually buys',d:'Read marketing and sales data side by side to see who converts, what they buy and where budget is being wasted.',at:'Rare Biblio (US-based)'},
-    {n:'Message',s:.8,w:1.4,t:'Match the message to the problem',d:'Made creative decisions from what was actually selling, and kept adjusting instead of guessing.',at:'Rare Biblio (US-based)'},
-    {n:'Launch',s:2,w:.8,ms:2.7,t:'Put it where buyers already are',d:'Ran Meta Ads and Google Ads for a premium, high-ticket product on a daily budget of roughly $70 to $100.',at:'Rare Biblio (US-based)'},
-    {n:'Track',s:2.6,w:3.4,open:1,t:'Follow every click to the sale',d:'Used GA4, Google Tag Manager and Power BI dashboards to connect campaign performance with actual sales, not just clicks.',at:'Rare Biblio (US-based)'},
-    {n:'Optimise',s:3.4,w:2.6,open:1,t:'Move money to what sells',d:'Cut weak creatives and moved budget to the ones that sold, reaching about 4x return on ad spend.',at:'Rare Biblio (US-based)'},
-    {n:'Report',s:5,w:1,t:'Show the business what it means',d:'Compared monthly plans with actual sales and built Power BI dashboards, contributing to 35% better revenue growth and 20% better sales productivity.',at:'FroGo Foodtech'}
+    {n:'Understand',s:0,w:1.2,t:'Find out who actually buys',d:'I read marketing and sales data side by side to see who converts, what they buy and where budget is being wasted.'},
+    {n:'Message',s:.8,w:1.4,t:'Match the message to the problem',d:'I make creative decisions from what is actually selling, and keep adjusting instead of guessing.'},
+    {n:'Launch',s:2,w:.8,ms:2.7,t:'Put it where buyers already are',d:'I launch on the channels the buyers already use, like Meta and Google, with a clear daily budget.'},
+    {n:'Track',s:2.6,w:3.4,open:1,t:'Follow every click to the sale',d:'I connect campaign numbers to real sales with GA4, Google Tag Manager and dashboards, not just clicks.'},
+    {n:'Optimise',s:3.4,w:2.6,open:1,t:'Move money to what sells',d:'I cut weak creatives early and move the budget to the ones that sell.'},
+    {n:'Report',s:5,w:1,t:'Show the business what it means',d:'I compare the plan with actual results and turn it into a clear report the team can act on.'}
   ];
   var list=document.getElementById('phases'),panel=document.getElementById('phase-panel');
   list.innerHTML=P.map(function(p,i){
@@ -965,15 +973,25 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       '<span class="g-bar'+(p.open?' open':'')+'" style="--s:'+pct(p.s)+';--w:'+pct(p.w)+';--i:'+i+'"></span>'+
       (p.ms?'<span class="g-ms" style="--at:'+pct(p.ms)+'"></span>':'')+'</span></button>';
   }).join('');
-  var rows=[].slice.call(list.children);
+  var rows=[].slice.call(list.children), plan=list.closest('.plan'), cur=0, auto=0;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hovering the card walks through the steps on its own; pointing at a row jumps to it
+  function startAuto(){ if(still||auto) return; plan.classList.add('tick'); auto=setInterval(function(){ show((cur+1)%rows.length); },2200); }
+  function stopAuto(){ clearInterval(auto); auto=0; plan.classList.remove('tick'); }
+  plan.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') startAuto(); });
+  plan.addEventListener('pointerleave',stopAuto);
+  plan.addEventListener('focusin',stopAuto);
   function show(i,focus){
     rows.forEach(function(r,j){r.setAttribute('aria-selected',i===j);r.tabIndex=i===j?0:-1});
     panel.setAttribute('aria-labelledby','ph'+i);
-    panel.innerHTML='<h3>'+P[i].t+'</h3><p>'+P[i].d+'</p><span class="where">'+P[i].at+'</span>';
+    panel.innerHTML='<span class="step-no">Step '+(i+1)+' of '+P.length+'</span><h3>'+P[i].t+'</h3><p>'+P[i].d+'</p>';
+    cur=i; plan.classList.remove('tick'); void plan.offsetWidth; if(auto) plan.classList.add('tick');
     if(focus)rows[i].focus();
   }
   rows.forEach(function(r,i){
     r.addEventListener('click',function(){show(i)});
+    r.addEventListener('pointerenter',function(e){ if(e.pointerType!=='mouse') return; stopAuto(); show(i); });
+    r.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse' && plan.matches(':hover')) startAuto(); });
     r.addEventListener('keydown',function(e){
       var n=null,k=e.key;
       if(k==='ArrowDown'||k==='ArrowRight')n=(i+1)%rows.length;
