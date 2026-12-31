@@ -989,3 +989,34 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
 .kit-static-skills li{font:500 1.1rem var(--head);color:var(--muted)}
 [data-theme="light"] .kit-strip{background:#1a130f}
 @media (max-width:760px){.kit-frame{width:min(72vw,250px)}}
+
+/* ---------- Subtle glow layer ---------- */
+:root{--glow:236,106,44}
+[data-theme="light"]{--glow:226,96,36}
+/* menus */
+.float-nav{box-shadow:0 10px 34px -16px rgba(var(--glow),.42),inset 0 1px 0 rgba(255,255,255,.04)}
+.nav-ind{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint) 60%,transparent),0 0 20px -4px color-mix(in srgb,var(--tint) 55%,transparent)}
+.float-nav a:hover{text-shadow:0 0 14px rgba(var(--glow),.55)}
+.pro-link,.back{transition:box-shadow .35s ease,border-color .35s ease,background .35s ease}
+.pro-link:hover,.back:hover{box-shadow:0 0 24px -6px rgba(var(--glow),.55)}
+.mnav ol a:hover{text-shadow:0 0 28px color-mix(in srgb,var(--tint) 55%,transparent)}
+/* buttons */
+.btn-play,.ig-follow{box-shadow:0 10px 28px -12px rgba(var(--glow),.65)}
+.btn-play:hover,.ig-follow:hover{box-shadow:0 14px 36px -10px rgba(var(--glow),.8)}
+.cc-follow{box-shadow:0 10px 28px -12px color-mix(in srgb,var(--hue) 70%,transparent)}
+/* contact */
+.form{position:relative;box-shadow:0 40px 90px -50px rgba(var(--glow),.45);transition:box-shadow .5s ease,border-color .5s ease}
+.form:focus-within{border-color:rgba(var(--glow),.38);box-shadow:0 40px 100px -46px rgba(var(--glow),.6)}
+.form input:focus,.form select:focus,.form textarea:focus{box-shadow:0 0 0 3px rgba(var(--glow),.16),0 0 22px -6px rgba(var(--glow),.5)}
+.contact-links .mail{text-shadow:0 0 26px rgba(var(--glow),.3)}
+/* cursor-following light on cards */
+.own-card,.slate,.tk-card figure,.kit-frame,.cc-usp,.form{--mx:50%;--my:50%}
+.cc-usp{position:relative;overflow:hidden}
+.own-card::after,.slate::after,.tk-card figure::after,.kit-frame::after,.cc-usp::after,.form::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(var(--glow),.13),transparent 62%);opacity:0;transition:opacity .4s ease;z-index:0}
+.own-card:hover::after,.slate:hover::after,.tk-card:hover figure::after,.kit-frame:hover::after,.cc-usp:hover::after,.form:hover::after{opacity:1}
+.own-card > *,.slate > *,.kit-frame > *,.cc-usp > *,.form > *{position:relative;z-index:1}
+.form > .hp{position:absolute}
+.slate:hover,.own-card:hover,.kit-frame:hover{box-shadow:0 18px 44px -26px rgba(var(--glow),.55)}
+.tk-card:hover figure{box-shadow:0 18px 44px -28px rgba(var(--glow),.6)}
+@media (prefers-reduced-motion:reduce){.own-card::after,.slate::after,.tk-card figure::after,.kit-frame::after,.cc-usp::after,.form::after{transition:none}}
+.kit-frame > .kit-grp{position:absolute}

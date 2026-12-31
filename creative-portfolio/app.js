@@ -528,6 +528,16 @@
       .then(function () { btn.disabled = false; });
   });
 
+  /* ---------- Cursor-following glow on cards ---------- */
+  if (matchMedia("(pointer:fine)").matches) {
+    var GLOW = ".own-card, .slate, .tk-card figure, .kit-frame, .cc-usp, .form";
+    document.addEventListener("pointermove", function (e) {
+      var el = e.target.closest && e.target.closest(GLOW); if (!el) return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
   /* ---------- Top bar ---------- */
   var bar = $("bar");
   function onScroll() { bar.classList.toggle("solid", window.scrollY > 40); }
