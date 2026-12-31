@@ -174,7 +174,9 @@ window.CREATIVE_DATA = {
     { id: "cc-04", tags: ["Secret spots"], title: "A Korean café in Bir", category: "Chalo Chalein", subcategory: "Secret spots", aspect: "9:16",
       videoUrl: "/assets/creative/chalo/c04.mp4", thumbnail: "/assets/creative/chalo/c04.jpg", previewUrl: "/assets/creative/chalo/c04-preview.mp4", instagramUrl: "", description: "Stumbled on it while exploring Bir. One of the best finds of the trip." },
     { id: "cc-05", tags: ["Around your city"], title: "Ate Café", category: "Chalo Chalein", subcategory: "Around your city", aspect: "9:16",
-      videoUrl: "/assets/creative/chalo/c05.mp4", thumbnail: "/assets/creative/chalo/c05.jpg", previewUrl: "/assets/creative/chalo/c05-preview.mp4", instagramUrl: "", description: "A new Delhi spot for good coffee and even better chit-chat." }
+      videoUrl: "/assets/creative/chalo/c05.mp4", thumbnail: "/assets/creative/chalo/c05.jpg", previewUrl: "/assets/creative/chalo/c05-preview.mp4", instagramUrl: "", description: "A new Delhi spot for good coffee and even better chit-chat." },
+    { id: "cc-06", tags: ["Food at home"], title: "₹150 ka pasta, ₹600 ka bana liya", category: "Chalo Chalein", subcategory: "Food at home", aspect: "16:9",
+      videoUrl: "/assets/creative/chalo/c06.mp4", thumbnail: "/assets/creative/chalo/c06.jpg", previewUrl: "/assets/creative/chalo/c06-preview.mp4", instagramUrl: "", description: "Tried making café pasta at home. It cost four times as much." }
   ],
 
   /* PHOTOGRAPHY: image = full size for the viewer, thumbnail = the smaller grid copy.
