@@ -74,7 +74,7 @@
     if (!v) return '<div class="soon"><div><b>Video coming soon</b>This project will be added here shortly.</div></div>';
     if (v.type === "youtube") return '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1" title="' + esc(title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     if (v.type === "vimeo") return '<iframe src="https://player.vimeo.com/video/' + v.id + "?autoplay=1" + (v.hash ? "&h=" + v.hash : "") + '" title="' + esc(title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-    if (v.type === "file") return '<video src="' + esc(v.src) + '" controls playsinline autoplay muted preload="metadata"></video>';
+    if (v.type === "file") return '<video src="' + esc(v.src) + '" controls playsinline preload="metadata"></video>';
     return '<div class="soon"><div><b>Watch on the original site</b><a class="btn btn-play" href="' + esc(v.src) + '" target="_blank" rel="noopener">Open video</a></div></div>';
   }
 
@@ -436,6 +436,8 @@
     $("modal-media").innerHTML = '<div class="' + cls + '">' + media + "</div>";
     var vEl = $("modal-media").querySelector("video");
     if (vEl && item.framePosition) { vEl.style.objectFit = "cover"; vEl.style.objectPosition = "50% " + item.framePosition; }
+    // opened by a tap or click, so the browser allows sound: start unmuted, fall back to muted if it refuses
+    if (vEl) { vEl.muted = false; var pr = vEl.play(); if (pr && pr.catch) pr.catch(function () { vEl.muted = true; vEl.play().catch(function () {}); }); }
     $("modal-cat").textContent = [item.category, item.subcategory].filter(Boolean).join(" / ");
     $("modal-title").textContent = item.title;
     $("modal-desc").textContent = item.description || "";
@@ -452,6 +454,49 @@
     var s = D.showreel || {};
     openVideo({ title: "Showreel", category: "Showreel", subcategory: "", aspect: "16:9", videoUrl: s.videoUrl, description: s.videoUrl ? "" : "My showreel is being put together. In the meantime, explore the work below." });
   });
+
+  /* ---------- Press and hold a video card to preview it (touch screens) ----------
+     Holding pops the video up and plays it with sound; letting go closes it. A normal tap still opens the player. */
+  (function () {
+    if (!matchMedia("(hover: none)").matches) return;
+    var peek = null, timer = 0, sx = 0, sy = 0, held = null, swallow = false;
+    function open(item) {
+      if (!item || !item.videoUrl) return;
+      var v = parseVideo(item.videoUrl); if (!v || v.type !== "file") return;
+      peek = document.createElement("div");
+      peek.className = "peek" + (item.aspect === "9:16" ? " tall" : "");
+      peek.innerHTML = '<div class="peek-card"><video src="' + esc(v.src) + '" playsinline autoplay preload="auto"></video>' +
+        '<p class="peek-cap"><b>' + esc(item.title) + "</b><span>Let go to close</span></p></div>";
+      document.body.appendChild(peek);
+      var vid = peek.querySelector("video");
+      vid.muted = false;
+      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { vid.muted = true; vid.play().catch(function () {}); peek && peek.classList.add("silent"); });
+      requestAnimationFrame(function () { peek && peek.classList.add("on"); });
+      if (navigator.vibrate) navigator.vibrate(12);
+    }
+    function close() {
+      clearTimeout(timer); timer = 0;
+      if (!peek) return;
+      var p = peek; peek = null; p.classList.remove("on");
+      var v = p.querySelector("video"); if (v) v.pause();
+      setTimeout(function () { p.remove(); }, 260);
+    }
+    document.addEventListener("touchstart", function (e) {
+      var c = e.target.closest('[data-kind="video"]'); if (!c || e.touches.length > 1) return;
+      held = c; sx = e.touches[0].clientX; sy = e.touches[0].clientY; swallow = false;
+      timer = setTimeout(function () { timer = 0; swallow = true; open(byId[c.getAttribute("data-id")]); }, 380);
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (!timer || !e.touches[0]) return;
+      if (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10) { clearTimeout(timer); timer = 0; }
+    }, { passive: true });
+    function end(e) { if (peek) { if (e.cancelable) e.preventDefault(); close(); } else { clearTimeout(timer); timer = 0; } held = null; }
+    document.addEventListener("touchend", end);
+    document.addEventListener("touchcancel", end);
+    // the click that follows a long press must not open the player too
+    document.addEventListener("click", function (e) { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    document.addEventListener("contextmenu", function (e) { if (e.target.closest('[data-kind="video"]')) e.preventDefault(); });
+  })();
 
   /* ---------- Photo lightbox ---------- */
   var lb = $("lightbox"), lbList = [], lbIndex = 0;

@@ -1045,3 +1045,23 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
   .chips::-webkit-scrollbar{display:none}
   .chips > *{flex:none;white-space:nowrap}
 }
+
+/* phones: close button gets its own bar above the video */
+@media (max-width:760px){
+  .modal-box{padding-top:54px}
+  .modal-x{top:6px;right:8px}
+}
+/* press-and-hold preview */
+[data-kind="video"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.peek{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:rgba(10,7,5,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .22s ease;pointer-events:none}
+.peek.on{opacity:1}
+.peek-card{width:min(92vw,640px);transform:scale(.92);transition:transform .28s cubic-bezier(.2,.9,.3,1.2)}
+.peek.on .peek-card{transform:none}
+.peek.tall .peek-card{width:min(78vw,380px)}
+.peek video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#000;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(243,235,228,.12)}
+.peek.tall video{aspect-ratio:9/16}
+.peek-cap{margin:12px 2px 0;display:flex;flex-direction:column;gap:2px;color:#f3ebe4;text-align:center}
+.peek-cap b{font:500 1.05rem/1.3 var(--head)}
+.peek-cap span{font-size:.75rem;color:#b9ada2}
+.peek.silent .peek-cap span::before{content:"Playing muted · "}
+@media (prefers-reduced-motion:reduce){.peek,.peek-card{transition:none}}
