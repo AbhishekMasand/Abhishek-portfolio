@@ -38,7 +38,7 @@ window.CREATIVE_DATA = {
 
   // Contact form: paste the Web3Forms access key here (it is public by design, safe to commit).
   // Until it is set, Send opens the visitor's email app with the message ready.
-  contactKey: "",
+  contactKey: "94fb7f1e-9083-452c-a645-5f0eeec19c9a",
 
   profile: {
     name: "Abhishek Masand",
