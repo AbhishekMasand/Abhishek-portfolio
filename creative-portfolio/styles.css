@@ -1032,3 +1032,16 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
 .head h2,.cc-usp h3,.cc-cta-line{text-wrap:balance}
 .contact h2{text-wrap:wrap;max-width:none}
 .cc-lead{max-width:36ch}
+/* phones: photography as a tight three-up grid of even tiles */
+@media (max-width:760px){
+  #photography .masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;columns:auto;width:auto;margin-left:0}
+  #photography .photo{margin:0}
+  #photography .photo .frame{aspect-ratio:3/4!important;border-radius:8px}
+  #photography .photo .frame img{width:100%;height:100%;object-fit:cover}
+  #photography .photo .cap{display:none}
+}
+@media (max-width:760px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips > *{flex:none;white-space:nowrap}
+}
