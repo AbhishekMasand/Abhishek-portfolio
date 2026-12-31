@@ -124,6 +124,35 @@
         '<div class="feat-links"><a class="view" href="' + (photo ? "#photography" : "#editing") + '">View more ' + (photo ? "photos" : "films") + "</a>" +
         '<a class="feat-ig" href="' + IG_URL + '" target="_blank" rel="noopener" aria-label="AMshotz on Instagram, @am_shotz_">' + IG_SVG + "@am_shotz_</a></div></div>";
     }).join("");
+    featSlideshow(grid);
+  }
+
+  // The featured photo card cycles through every photo, shuffled, crossfading every few seconds.
+  function featSlideshow(grid) {
+    var btn = grid.querySelector('.feat-open[data-kind="photo"]'); if (!btn) return;
+    var pics = (D.photography || []).filter(function (p) { return p.thumbnail || p.image; }).slice();
+    if (pics.length < 2) return;
+    for (var i = pics.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pics[i]; pics[i] = pics[j]; pics[j] = t; }
+    var fr = btn.querySelector(".frame"), card = btn.closest(".feat-card");
+    var cat = card.querySelector(".meta .cat"), title = card.querySelector(".meta h3");
+    fr.classList.add("ss");
+    fr.innerHTML = pics.map(function (p, k) {
+      return '<img src="' + esc(p.thumbnail || p.image) + '" alt="" decoding="async"' + (k ? ' loading="lazy"' : "") + (k ? "" : ' class="on"') + ">";
+    }).join("") + '<span class="ss-bar" aria-hidden="true"><i></i></span>';
+    var imgs = fr.querySelectorAll("img"), idx = 0, timer = 0, hover = false, seen = false, DELAY = 2800;
+    function show(n) {
+      imgs[idx].classList.remove("on"); idx = n; imgs[idx].classList.add("on");
+      var p = pics[idx]; btn.setAttribute("data-id", p.id); btn.setAttribute("aria-label", "Open photo: " + p.title);
+      cat.textContent = p.subcategory || ""; title.textContent = p.title;
+      fr.classList.remove("tick"); void fr.offsetWidth; fr.classList.add("tick");
+    }
+    function run() { clearInterval(timer); if (reduceMotion || hover || !seen || document.hidden) return; timer = setInterval(function () { show((idx + 1) % pics.length); }, DELAY); fr.classList.add("tick"); }
+    show(0);
+    btn.addEventListener("pointerenter", function () { hover = true; run(); fr.classList.add("paused"); });
+    btn.addEventListener("pointerleave", function () { hover = false; fr.classList.remove("paused"); run(); });
+    document.addEventListener("visibilitychange", run);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; run(); }).observe(fr);
+    else { seen = true; run(); }
   }
 
   function filters(boxId, cats, onPick) {
