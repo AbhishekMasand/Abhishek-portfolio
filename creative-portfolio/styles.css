@@ -459,13 +459,13 @@ html.has-cursor body:not(.locked),html.has-cursor body:not(.locked) a,html.has-c
 .c-dot,.c-ring{position:fixed;left:0;top:0;border-radius:50%;will-change:translate}
 .c-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--ink);transition:scale .25s}
 .c-ring{width:88px;height:88px;margin:-44px 0 0 -44px;display:grid;place-items:center;border:2.6px solid rgba(var(--ink-rgb),.5);scale:.38;transition:scale .45s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
-.c-label{font:700 .68rem/1 var(--font);letter-spacing:.16em;color:#120c08;opacity:0;transition:opacity .2s}
+.c-label{font:700 .8rem/1 var(--font);letter-spacing:.1em;color:#120c08;opacity:0;transition:opacity .2s}
 .cursor.is-link .c-ring{scale:.56;border-color:var(--tint)}
 .cursor.is-link .c-dot,.cursor.is-label .c-dot{scale:0}
-.cursor.is-label .c-ring{scale:1;background:var(--tint);border-color:transparent}
+.cursor.is-label .c-ring{scale:.68;background:var(--tint);border-color:transparent}
 .cursor.is-label .c-label{opacity:1;transition-delay:.08s}
 .cursor.down .c-ring{scale:.3}
-.cursor.is-label.down .c-ring{scale:.9}
+.cursor.is-label.down .c-ring{scale:.6}
 
 /* Phone: simpler, shorter movement */
 @media (max-width:760px){
