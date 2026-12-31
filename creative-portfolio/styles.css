@@ -101,7 +101,7 @@ p{margin:0}
 .hero h1{font-size:clamp(2.8rem,7.4vw,6.8rem);line-height:.94;letter-spacing:-.04em}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .2em;margin:0 -.04em -.2em}
 .hero h1 .w>span{display:inline-block}
-.hero-text{max-width:40ch;color:rgba(var(--ink-rgb),.84);font-size:clamp(1.06rem,1.7vw,1.35rem);line-height:1.5;margin:28px 0 36px}
+.hero-text{max-width:48ch;color:rgba(var(--ink-rgb),.84);font-size:clamp(1.06rem,1.7vw,1.35rem);line-height:1.5;margin:28px 0 36px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
 
 /* Sections */
@@ -112,7 +112,7 @@ p{margin:0}
 .block::before{content:"";display:block;height:1px;margin-bottom:clamp(30px,4.4vw,52px);background:linear-gradient(90deg,var(--hue),var(--line) 38%,transparent 92%);transform-origin:left}
 #clients{--hue:#ec6a2c}#featured{--hue:#e9b04a}#editing{--hue:#3fb3a5}#photography{--hue:#e0849a}#videography{--hue:#7aa2e3}#craft{--hue:#e9b04a}#contact{--hue:#ec6a2c}
 .hero{--hue:#ec6a2c}
-.head p{color:var(--muted);max-width:44ch}
+.head p{color:var(--muted);max-width:36rem}
 
 /* Filter chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
@@ -289,7 +289,7 @@ a.client:focus-visible{outline-offset:-3px}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding-bottom:clamp(70px,10vw,120px)}
-.contact h2{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:10ch}
+.contact h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:12ch}
 .contact-copy>p{color:var(--muted);font-size:1.1rem;margin:18px 0 30px}
 .contact-links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .contact-links a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
@@ -1024,3 +1024,11 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
 /* he stands in front of the birds: banner, birds, his cut-out, then the shading */
 .hero-media .hero-fg{z-index:2;pointer-events:none}
 .hero-media::after{z-index:3}
+
+/* consistency pass */
+.own-title,.cc-reels-title{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.2}
+.dc .meta .cat{font-size:max(10.5px,.66rem)}
+.head p,.hero-text,.cc-lead,.cc-usp p,.tk-card blockquote p{text-wrap:pretty}
+.head h2,.cc-usp h3,.cc-cta-line{text-wrap:balance}
+.contact h2{text-wrap:wrap;max-width:none}
+.cc-lead{max-width:36ch}
