@@ -497,21 +497,34 @@
     if (c.getAttribute("data-kind") === "photo") openPhoto(it.id); else openVideo(it);
   });
 
-  /* ---------- Contact form (Netlify Forms) ---------- */
+  /* ---------- Contact form ----------
+     With a Web3Forms access key in data/projects.js (contactKey), messages go straight to the inbox.
+     Without one, Send opens the visitor's email app with the message already written. */
   var form = $("enquiry");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var st = $("form-status"), btn = form.querySelector("button[type=submit]");
     var mail = (D.profile && D.profile.email) || "";
-    if (location.protocol === "file:") { st.textContent = "The form works once the site is live. For now, email " + mail + "."; return; }
+    var f = new FormData(form);
+    if (f.get("botcheck")) return;
+    var name = String(f.get("name") || "").trim(), from = String(f.get("email") || "").trim(),
+        service = String(f.get("service") || ""), msg = String(f.get("message") || "").trim();
+    var key = String(D.contactKey || "").trim();
+    if (!key) {
+      var body = msg + "\n\n" + name + (from ? " (" + from + ")" : "");
+      location.href = "mailto:" + mail + "?subject=" + encodeURIComponent(service + " enquiry from " + name) + "&body=" + encodeURIComponent(body);
+      st.className = "form-status ok"; st.textContent = "Opening your email app with the message ready to send.";
+      return;
+    }
     btn.disabled = true; st.className = "form-status"; st.textContent = "Sending…";
-    var body = new URLSearchParams(new FormData(form)).toString();
-    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset(); st.className = "form-status ok"; st.textContent = "Thanks, your message is on its way. I’ll get back to you soon.";
-      })
-      .catch(function () { st.textContent = "That didn’t send. Please email me at " + mail + " instead."; })
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: key, subject: service + " enquiry from " + name, from_name: "AMshotz portfolio", replyto: from,
+        name: name, email: from, service: service, message: msg })
+    })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+      .then(function () { form.reset(); st.className = "form-status ok"; st.textContent = "Thanks, your message is on its way. I’ll get back to you soon."; })
+      .catch(function () { st.className = "form-status"; st.textContent = "That didn’t send. Please email me at " + mail + " instead."; })
       .then(function () { btn.disabled = false; });
   });
 

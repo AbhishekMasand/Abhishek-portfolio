@@ -36,6 +36,10 @@ window.CREATIVE_DATA = {
   // put it at assets/creative/mr-shots.glb and set this to "/assets/creative/mr-shots.glb".
   mascotModel: "",
 
+  // Contact form: paste the Web3Forms access key here (it is public by design, safe to commit).
+  // Until it is set, Send opens the visitor's email app with the message ready.
+  contactKey: "",
+
   profile: {
     name: "Abhishek Masand",
     email: "abhishekmasand2@gmail.com",
