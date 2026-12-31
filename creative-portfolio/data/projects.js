@@ -189,7 +189,8 @@ window.CREATIVE_DATA = {
     { id: "ph07", title: "Road through the pines", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph07.jpg", thumbnail: "/assets/creative/photography/ph07-thumb.jpg", width: 894, height: 1440, featured: false, description: "" },
     { id: "ph08", title: "Where the stream runs", category: "Photography", subcategory: "Travel Photography", image: "/assets/creative/photography/ph08.jpg", thumbnail: "/assets/creative/photography/ph08-thumb.jpg", width: 1440, height: 1487, featured: false, description: "" },
     { id: "ph09", title: "The forest in its eye", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph09.jpg", thumbnail: "/assets/creative/photography/ph09-thumb.jpg", width: 1402, height: 1867, featured: false, description: "" },
-    { id: "ph10", title: "Watchful", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph10.jpg", thumbnail: "/assets/creative/photography/ph10-thumb.jpg", width: 1086, height: 1446, featured: false, description: "" }
+    { id: "ph10", title: "Watchful", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph10.jpg", thumbnail: "/assets/creative/photography/ph10-thumb.jpg", width: 1086, height: 1446, featured: false, description: "" },
+    { id: "ph11", title: "Spotted at golden hour", category: "Photography", subcategory: "Creative Photography", image: "/assets/creative/photography/ph11.jpg", thumbnail: "/assets/creative/photography/ph11-thumb.jpg", width: 941, height: 1672, featured: false, description: "" }
   ],
 
   videography: [
