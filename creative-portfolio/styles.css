@@ -1105,3 +1105,4 @@ html.motion .rv-mask{padding-bottom:.24em;margin-bottom:-.24em}
 [data-theme="light"] .tl-clip.on{color:#fff}
 /* featured photo card: shorter frame */
 .feat-open[data-kind="photo"] .frame{aspect-ratio:4/5!important;max-height:min(62vh,540px)}
+.dc .meta p:not(.cat){display:none}

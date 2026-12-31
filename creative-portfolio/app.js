@@ -174,7 +174,7 @@
      V1 primary footage (first three horizontal edits), V2 secondary (the rest),
      V3 vertical reels, A1 a decorative waveform. Order and numbering never change
      with the filters; clip widths vary so the tracks read like a real cut. */
-  var DC_W = [1.3, 0.95, 1.12, 0.9, 1.15, 0.82, 1.04, 0.96, 1.2, 0.88, 1.08, 1, 1.16, 0.9, 1.05, 0.94];
+  var DC_W = [1.3, 0.95, 1.12, 0.9, 1.15, 0.82, 1.04, 0.96, 1.2, 0.88, 1.08, 1, 1.16, 0.9, 1.05, 0.94, 1.02, 0.92, 1.1, 0.97];
   var DC_RUNTIME = 120; // the section plays as a 2-minute sequence
   function pad2(x) { return (x < 10 ? "0" : "") + x; }
   function tcode(sec) { var f = Math.floor(sec * 24), s2 = Math.floor(f / 24); return pad2(Math.floor(s2 / 3600)) + ":" + pad2(Math.floor(s2 / 60) % 60) + ":" + pad2(s2 % 60) + ":" + pad2(f % 24); }
