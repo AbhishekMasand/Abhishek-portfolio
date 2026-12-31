@@ -1088,3 +1088,10 @@ html.motion .hero h1 .w>span{animation:wordUp 1s cubic-bezier(.2,.8,.2,1) both,c
 @media (prefers-reduced-motion:reduce){.frame.ss img{transition:none;transform:none}.ss-bar{display:none}}
 
 #tm-title .tm-em{font-style:italic;letter-spacing:-.01em;color:var(--accent)}
+
+/* two-colour headings: cream, with the closing word in tangerine italic */
+.head h2 .hx,.contact h2 .hx{font-style:italic;font-weight:500;letter-spacing:-.02em;color:var(--accent)}
+#chalo .head h2 .hx{color:#e5483b}
+/* The Kit: intro line sits under the heading */
+.head-stack .head{flex-direction:column;align-items:flex-start;gap:14px}
+html.motion .rv-mask{padding-bottom:.24em;margin-bottom:-.24em}
