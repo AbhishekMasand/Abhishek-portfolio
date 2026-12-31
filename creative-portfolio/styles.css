@@ -1086,3 +1086,5 @@ html.motion .hero h1 .w>span{animation:wordUp 1s cubic-bezier(.2,.8,.2,1) both,c
 .frame.ss.paused .ss-bar i{animation-play-state:paused}
 @keyframes ssBar{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.frame.ss img{transition:none;transform:none}.ss-bar{display:none}}
+
+#tm-title .tm-em{font-style:italic;letter-spacing:-.01em;color:var(--accent)}
