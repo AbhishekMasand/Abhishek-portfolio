@@ -907,3 +907,31 @@ html.motion .hero-banner{animation:heroDrift 22s ease-out both}
   .hero-media .hero-banner{inset:0 0 0 auto;width:auto;height:100%;min-width:62%;aspect-ratio:1671/941;object-fit:cover;object-position:70% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 }
 @media (min-width:1024px) and (max-width:1700px){.hero-media .hero-banner{inset:0 -8% 0 auto}}
+
+/* ---------- Real Stories: running bulletin ---------- */
+#tm-title{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.08;letter-spacing:.01em;max-width:22ch}
+main{overflow-x:clip}
+.tm{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px);width:100vw;margin-left:calc(50% - 50vw);padding:10px 0 6px}
+.tk-row{position:relative;overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.tk-row::before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--ink-rgb),.08) 20%,rgba(var(--ink-rgb),.08) 80%,transparent);z-index:-1}
+.tk-tag{position:absolute;z-index:3;left:max(calc(var(--pad) + 8px),9vw);top:-2px;display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(var(--bg-rgb),.85);border:1px solid rgba(var(--ink-rgb),.1);font-size:.7rem;font-weight:600;letter-spacing:.04em;color:var(--muted);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tk-tag i{width:7px;height:7px;border-radius:50%;background:#ff6b2c;box-shadow:0 0 0 0 rgba(255,107,44,.6);animation:tkLive 1.8s ease-out infinite}
+@keyframes tkLive{0%{box-shadow:0 0 0 0 rgba(255,107,44,.55)}100%{box-shadow:0 0 0 9px rgba(255,107,44,0)}}
+.tk-track{list-style:none;margin:0;padding:18px 0 4px;display:flex;width:max-content;will-change:transform}
+.tk-card{flex:none;width:clamp(270px,26vw,380px);padding-right:clamp(14px,1.6vw,20px)}
+.tk-row[data-dir="rtl"] .tk-card{width:clamp(250px,23vw,340px)}
+.tk-card figure{position:relative;height:100%;margin:0;padding:22px 22px 18px 24px;border-radius:14px;border:1px solid rgba(var(--ink-rgb),.09);background:linear-gradient(160deg,rgba(var(--ink-rgb),.045),rgba(var(--ink-rgb),.012));transition:border-color .35s ease,background .35s ease,translate .45s cubic-bezier(.2,.8,.2,1)}
+.tk-card figure::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;border-radius:2px;background:linear-gradient(#ff6b2c,color-mix(in srgb,#ff6b2c 10%,transparent))}
+.tk-q{position:absolute;right:16px;top:6px;font:500 3.4rem/1 var(--head);color:#ff6b2c;opacity:.35;transition:opacity .35s ease}
+.tk-card blockquote{margin:0 0 14px}
+.tk-card blockquote p{margin:0;font:500 clamp(.98rem,1.1vw,1.06rem)/1.5 var(--head);color:var(--ink);text-wrap:pretty}
+.tk-card figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-top:12px;border-top:1px dashed rgba(var(--ink-rgb),.12)}
+.tk-card figcaption b{font-weight:600;font-size:.9rem;color:var(--ink)}
+.tk-card figcaption span{font-size:.78rem;color:var(--muted)}
+.tk-card figcaption span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#ff6b2c;margin:0 9px 2px 0;vertical-align:middle;opacity:.7}
+.tk-card:hover figure{translate:0 -4px;border-color:rgba(255,107,44,.42);background:linear-gradient(160deg,rgba(255,107,44,.09),rgba(var(--ink-rgb),.015))}
+.tk-card:hover .tk-q{opacity:.75}
+.tk-static{list-style:none;margin:0 auto;padding:0 var(--pad);max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tk-static .tk-card{width:auto;padding:0}
+@media (max-width:760px){.tk-tag{left:var(--pad)}.tk-card{width:min(78vw,300px)}.tk-row[data-dir="rtl"] .tk-card{width:min(70vw,280px)}.tk-row{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tk-tag i{animation:none}.tk-card figure{transition:none}}

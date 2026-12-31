@@ -108,7 +108,7 @@
   /* ---------- Step aside over content ----------
      If the corner he stands in is over a button, link, thumbnail or card, he fades right
      back and lets clicks pass through, so he never blocks anything. */
-  var SOLID = "a, button, input, textarea, select, .card, .photo, .client, .dc-clip, .tm-card, .chip, video, img";
+  var SOLID = "a, button, input, textarea, select, .card, .photo, .client, .dc-clip, .tm-card, .tk-card, .chip, video, img";
   var shyTick = false;
   function checkShy() {
     shyTick = false;

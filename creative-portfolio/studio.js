@@ -70,7 +70,7 @@
   new MutationObserver(function () { addFocus(document); }).observe($("main"), { childList: true, subtree: true });
 
   /* ---------- Editing timeline ---------- */
-  var NAMES = { clients: "Clients", featured: "Featured", editing: "Motion & Film", chalo: "Chalo Chalein", photography: "Photography", videography: "Videography", testimonials: "Words Behind the Work", craft: "Craft", contact: "Contact" };
+  var NAMES = { clients: "Clients", featured: "Featured", editing: "Motion & Film", chalo: "Chalo Chalein", photography: "Photography", videography: "Videography", testimonials: "Real Stories", craft: "Craft", contact: "Contact" };
   var secs = $$("main > section").map(function (s) { return { el: s, id: s.id || "opening", name: NAMES[s.id] || "Opening" }; });
   var tl = document.createElement("nav");
   tl.className = "tl"; tl.id = "timeline"; tl.setAttribute("aria-label", "Timeline");

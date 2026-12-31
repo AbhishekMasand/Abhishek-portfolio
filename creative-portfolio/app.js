@@ -288,62 +288,57 @@
   /* ---------- Words Behind the Work (testimonials) ----------
      Only entries marked approved: true with real text are shown. Until then a short
      note appears instead, so no review is ever invented or implied. */
+  /* ---------- Real Stories: a two-row running bulletin ---------- */
   function renderTestimonials() {
     var box = $("tm"); if (!box) return;
     var list = (D.testimonials || []).filter(function (t) { return t && t.approved === true && String(t.text || "").trim(); });
-    if (!list.length) {
-      var names = (D.clients || []).map(function (c) { return "<li>" + esc(c.name) + "</li>"; }).join("");
-      box.innerHTML = '<div class="tm-empty"><span class="tm-q" aria-hidden="true">“</span>' +
-        '<p class="tm-empty-lead">Words from the people I’ve worked with are being gathered, and they’ll appear here as they come in.</p>' +
-        (names ? '<p class="tm-with">Recent collaborations</p><ul class="tm-names">' + names + "</ul>" : "") + "</div>";
+    if (!list.length) { $("testimonials").hidden = true; return; }
+    function card(t, clone) {
+      return '<li class="tk-card"' + (clone ? ' aria-hidden="true"' : "") + '><figure>' +
+        '<span class="tk-q" aria-hidden="true">“</span><blockquote><p>' + esc(t.text) + "</p></blockquote>" +
+        '<figcaption><b>' + esc(t.name) + "</b>" + (t.role ? "<span>" + esc(t.role) + "</span>" : "") + "</figcaption></figure></li>";
+    }
+    var half = Math.ceil(list.length / 2);
+    var rows = list.length > 3 ? [list.slice(0, half), list.slice(half)] : [list];
+    if (reduceMotion) {
+      box.innerHTML = '<ul class="tk-static">' + list.map(function (t) { return card(t, false); }).join("") + "</ul>";
       return;
     }
-    var size = function (t) { var n = t.text.length; return n < 150 ? "sm" : n < 300 ? "md" : "lg"; };
-    box.innerHTML = '<div class="tm-viewport" id="tm-viewport"><ol class="tm-track">' + list.map(function (t, i) {
-      var who = [t.role, t.brand].filter(Boolean).map(esc).join(", ");
-      var src = /^https:\/\//i.test(t.sourceUrl || "") ? '<a class="tm-src" href="' + esc(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View source</a>' : "";
-      return '<li class="tm-card tm-' + size(t) + '" style="--i:' + i + '"><figure>' +
-        '<span class="tm-strip" aria-hidden="true"></span><span class="tm-no" aria-hidden="true">' + pad2(i + 1) + '</span>' +
-        '<span class="tm-q" aria-hidden="true">“</span><blockquote><p>' + esc(t.text) + "</p></blockquote>" +
-        '<figcaption>' + (t.image ? '<img src="' + esc(t.image) + '" alt="" loading="lazy" decoding="async" width="40" height="40">' : "") +
-        "<span><b>" + esc(t.name || t.brand) + "</b>" + (who ? "<small>" + who + "</small>" : "") + "</span>" +
-        (t.brand ? '<span class="tm-brand">' + esc(t.brand) + "</span>" : "") + "</figcaption>" +
-        ((t.date || src) ? '<p class="tm-meta">' + esc(t.date || "") + src + "</p>" : "") + "</figure></li>";
-    }).join("") + "</ol></div>" +
-      (list.length > 1 ? '<div class="tm-ctrl"><button class="tm-btn" type="button" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-        '<span class="tm-count" aria-live="polite"><b>01</b> / ' + pad2(list.length) + "</span>" +
-        '<button class="tm-btn" type="button" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' : "");
-    if (list.length > 1) carousel(box, list.length);
-  }
-
-  function carousel(box, n) {
-    var vp = $("tm-viewport"), cards = [].slice.call(vp.querySelectorAll(".tm-card")), count = box.querySelector(".tm-count b");
-    var idx = 0, stopped = reduceMotion, timer = 0, inView = false;
-    function current() {
-      var x = vp.scrollLeft, best = 0, d = 1e9;
-      cards.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft - cards[0].offsetLeft - x); if (dd < d) { d = dd; best = i; } });
-      return best;
-    }
-    function go(i) {
-      idx = (i + n) % n;
-      vp.scrollTo({ left: cards[idx].offsetLeft - cards[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    function stop() { stopped = true; clearInterval(timer); }
-    box.querySelector(".tm-ctrl").addEventListener("click", function (e) {
-      var b = e.target.closest(".tm-btn"); if (!b) return;
-      stop(); go(current() + (+b.getAttribute("data-dir")));
+    box.innerHTML = rows.map(function (r, i) {
+      // each set is repeated until it is wider than any screen, then doubled so the loop has no seam
+      var set = r.slice(); while (set.length < 6) set = set.concat(r);
+      return '<div class="tk-row" data-dir="' + (i % 2 ? "rtl" : "ltr") + '"><span class="tk-tag" aria-hidden="true"><i></i>' + (i % 2 ? "Still rolling" : "Live from the set") + "</span>" +
+        '<ul class="tk-track">' + set.map(function (t, k) { return card(t, k >= r.length); }).join("") + set.map(function (t) { return card(t, true); }).join("") + "</ul></div>";
+    }).join("");
+    [].forEach.call(box.querySelectorAll(".tk-row"), function (row) {
+      var track = row.querySelector(".tk-track"), anim = null, rate = 1, target = 1, raf = 0;
+      var ltr = row.dataset.dir === "ltr";
+      function start() {
+        var dist = track.scrollWidth / 2; if (!dist) return;
+        if (anim) anim.cancel();
+        anim = track.animate(ltr ? [{ transform: "translate3d(-50%,0,0)" }, { transform: "translate3d(0,0,0)" }]
+                                 : [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
+          { duration: dist / 38 * 1000, iterations: Infinity });
+        anim.playbackRate = rate;
+      }
+      // ease to a stop on hover, and back up to speed after
+      function ease() {
+        rate += (target - rate) * 0.12;
+        if (Math.abs(target - rate) < 0.01) rate = target;
+        if (anim) anim.playbackRate = rate;
+        raf = rate !== target ? requestAnimationFrame(ease) : 0;
+      }
+      function to(v) { target = v; if (!raf) raf = requestAnimationFrame(ease); }
+      row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") to(0); });
+      row.addEventListener("pointerleave", function () { to(1); });
+      row.addEventListener("focusin", function () { to(0); });
+      row.addEventListener("focusout", function () { to(1); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+      var w = innerWidth; addEventListener("resize", function () { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; start(); } });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+        if (!anim) return; en[0].isIntersecting ? anim.play() : anim.pause();
+      }).observe(row);
     });
-    ["pointerdown", "wheel", "touchstart", "keydown", "focusin"].forEach(function (ev) { vp.addEventListener(ev, stop, { passive: true }); });
-    var hover = false;
-    vp.addEventListener("pointerenter", function () { hover = true; });
-    vp.addEventListener("pointerleave", function () { hover = false; });
-    vp.addEventListener("scroll", function () { count.textContent = pad2(current() + 1); }, { passive: true });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(vp);
-    if (!stopped) timer = setInterval(function () {
-      if (stopped || hover || !inView || document.hidden) return;
-      var atEnd = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
-      go(atEnd ? 0 : current() + 1);
-    }, 7000);
   }
 
   /* ---------- The Call Sheet (clients) ---------- */

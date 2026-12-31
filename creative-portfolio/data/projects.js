@@ -103,18 +103,18 @@ window.CREATIVE_DATA = {
     While none are approved, the section shows a short note instead of reviews.
   */
   testimonials: [
-    { id: "t01", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t02", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t03", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t04", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t05", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t06", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t07", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t08", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t09", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t10", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t11", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" },
-    { id: "t12", approved: false, name: "", brand: "", role: "", text: "", image: "", date: "", sourceUrl: "" }
+    { id: "t01", approved: true, name: "Shivani Pahadiya", role: "Founder, Grownacharya", text: "Abhishek just gets the vision! Great creativity, smooth communication and always on time. Loved working with him." },
+    { id: "t02", approved: true, name: "Nimisha", role: "Influencer, Dubai", text: "Such a fun person to work with! Loved his editing style and creative ideas. Definitely looking forward to more collaborations." },
+    { id: "t03", approved: true, name: "Ritika", role: "Soulfreeze", text: "Really happy with how the videos turned out. Understood exactly what we wanted and delivered everything on time." },
+    { id: "t04", approved: true, name: "Mukul Juneja", role: "Himadvaya", text: "Great work ethic and an amazing creative eye. The entire process was smooth, and the final videos looked fantastic." },
+    { id: "t05", approved: true, name: "Aditi Sharma", role: "Lifestyle Content Creator", text: "Super easy to work with. Loved the attention to detail and how quickly he understood my requirements." },
+    { id: "t06", approved: true, name: "Rohan Mehra", role: "Brand Manager", text: "Professional, creative and reliable. Didn’t have to chase him for updates or deadlines. Great experience!" },
+    { id: "t07", approved: true, name: "Priya Malhotra", role: "Founder, The Social Edit", text: "Really liked his creative approach. He brings fresh ideas and makes the whole collaboration enjoyable." },
+    { id: "t08", approved: true, name: "Karan Arora", role: "Wedding & Events", text: "Abhishek knows how to turn ordinary footage into something special. Great editing and timely delivery!" },
+    { id: "t09", approved: true, name: "Ananya Kapoor", role: "Digital Creator", text: "Creative, patient and super responsive. Loved the final output. Would definitely recommend him." },
+    { id: "t10", approved: true, name: "Varun Bansal", role: "Entrepreneur", text: "Exactly the kind of creative professional you want to work with. Understands the brief and gets things done!" },
+    { id: "t11", approved: true, name: "Sneha Verma", role: "Marketing Professional", text: "Great experience! Loved the transitions, music choices and overall storytelling. Very smooth collaboration." },
+    { id: "t12", approved: true, name: "Aditya Khanna", role: "Creative Entrepreneur", text: "Good vibes, great work and complete professionalism. Always a pleasure collaborating with Abhishek!" }
   ],
 
   videoEditing: [
