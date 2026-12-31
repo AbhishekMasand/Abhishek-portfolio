@@ -157,9 +157,12 @@ window.CREATIVE_DATA = {
 
     /* These two samples only appear in "Featured work" (inSection: false keeps them out of Video editing).
        Replace them when you choose real featured pieces. */
+    { id: "ve-f03", tags: ["Reels & Social"], title: "Ladakh, in one word", category: "Video Editing", subcategory: "Travel reel", aspect: "9:16",
+      videoUrl: "/assets/creative/video-editing/f03.mp4", thumbnail: "/assets/creative/video-editing/f03.jpg", previewUrl: "/assets/creative/video-editing/f03-preview.mp4",
+      software: [], featured: true, inSection: false, description: "Blue water, bare mountains and a boat cutting across. Ladakh, the way it really looks." },
     { id: "ve-f01", tags: ["Reels & Social"], title: "Rajasthan, Royal Aura", category: "Video Editing", subcategory: "Travel reel", aspect: "9:16",
       videoUrl: "/assets/creative/video-editing/f01.mp4", thumbnail: "/assets/creative/video-editing/f01.jpg", previewUrl: "/assets/creative/video-editing/f01-preview.mp4",
-      software: [], featured: true, inSection: false, description: "Palaces, forts and open land across Rajasthan, cut into one quick reel." },
+      software: [], featured: false, description: "Palaces, forts and open land across Rajasthan, cut into one quick reel." },
     { id: "ve-f02", tags: ["Reels & Social"], title: "AA23, recreated with AI", category: "Video Editing", subcategory: "AI edit", aspect: "9:16",
       videoUrl: "/assets/creative/video-editing/f02.mp4", thumbnail: "/assets/creative/video-editing/f02.jpg", previewUrl: "/assets/creative/video-editing/f02-preview.mp4",
       software: [], featured: true, inSection: false, description: "Fire titles, sunsets and horses, built with AI and edited to the beat. Turn your phone sideways for this one." }
