@@ -1065,3 +1065,13 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
 .peek-cap span{font-size:.75rem;color:#b9ada2}
 .peek.silent .peek-cap span::before{content:"Playing muted · "}
 @media (prefers-reduced-motion:reduce){.peek,.peek-card{transition:none}}
+
+/* Hero headline: a warm band rising through the letters, like a slow flame */
+.hero h1 .w>span{
+  background-image:linear-gradient(0deg,#f3ebe4 0%,#f3ebe4 40%,#ffd7ad 47%,#ff9a5c 53%,#f27a3e 56%,#ffc08a 61%,#f3ebe4 68%,#f3ebe4 100%);
+  background-size:100% 4.6em;background-repeat:repeat-y;background-position:0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero h1{filter:drop-shadow(0 0 22px rgba(255,107,44,.16))}
+@keyframes heroFire{from{background-position:0 4.6em}to{background-position:0 0}}
+html.motion .hero h1 .w>span{animation:wordUp 1s cubic-bezier(.2,.8,.2,1) both,ca 1.6s ease-out both,heroFire 8s linear infinite;animation-delay:calc(1.05s + var(--i) * .13s),calc(1.05s + var(--i) * .13s),calc(var(--i) * -.35s)}
+@media (prefers-reduced-motion:reduce){.hero h1 .w>span{background-position:0 .9em}}
