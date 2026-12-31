@@ -18,7 +18,7 @@
     photography: "Hold still… got it.",
     videography: "Rolling. Quiet on set, please.",
     testimonials: "The best part of the job? The people behind the frames.",
-    craft: "And then it’s me and the edit.",
+    craft: "My kit. The laptop does most of the magic.",
     contact: "That’s a wrap. Let’s make the next one together.",
     visitor: "Got your good side."
   };

@@ -255,13 +255,30 @@
     $("vg-list").innerHTML = items.length ? items.map(function (it) { return videoCard(it); }).join("") : empty("Nothing in this category yet.");
   }
 
+  /* ---------- The Kit: tools on a moving film strip, skills on a ticker ---------- */
   function renderCraft() {
-    $("craft-list").innerHTML = (D.skills || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    var tools = (D.tools || []).filter(function (t) { return t.show; });
-    if (tools.length) {
-      $("tools-list").innerHTML = tools.map(function (t) { return "<li>" + esc(t.name) + "</li>"; }).join("");
-      $("tools").hidden = false;
+    var tools = D.tools || [], skills = D.skills || [];
+    var TONE = { Editing: "#ec6a2c", Motion: "#ec6a2c", Colour: "#e9b04a", Photo: "#3fb3a5", AI: "#e9b04a" };
+    function frame(t, clone) {
+      return '<li class="kit-frame"' + (clone ? ' aria-hidden="true"' : "") + ' style="--tone:' + (TONE[t.group] || "#ec6a2c") + '">' +
+        '<span class="kit-mono" aria-hidden="true">' + esc(t.mono) + "</span>" +
+        '<span class="kit-txt"><b>' + esc(t.name) + "</b><small>" + esc(t.use) + "</small></span>" +
+        '<span class="kit-grp">' + esc(t.group) + "</span></li>";
     }
+    function skill(s2, clone) { return "<li" + (clone ? ' aria-hidden="true"' : "") + ">" + esc(s2) + "</li>"; }
+    if (reduceMotion) {
+      $("kit-tools").innerHTML = '<ul class="kit-static">' + tools.map(function (t) { return frame(t, false); }).join("") + "</ul>";
+      $("kit-skills").innerHTML = '<ul class="kit-static kit-static-skills">' + skills.map(function (x) { return skill(x, false); }).join("") + "</ul>";
+      return;
+    }
+    var set = tools.slice(); while (set.length < 12) set = set.concat(tools);
+    $("kit-tools").innerHTML = '<div class="tk-row kit-strip"><ul class="tk-track">' +
+      set.map(function (t, i) { return frame(t, i >= tools.length); }).join("") + set.map(function (t) { return frame(t, true); }).join("") + "</ul></div>";
+    var ss = skills.slice(); while (ss.length < 14) ss = ss.concat(skills);
+    $("kit-skills").innerHTML = '<div class="tk-row kit-ticker"><ul class="tk-track">' +
+      ss.map(function (x, i) { return skill(x, i >= skills.length); }).join("") + ss.map(function (x) { return skill(x, true); }).join("") + "</ul></div>";
+    ticker($("kit-tools").querySelector(".tk-row"), false, 34);
+    ticker($("kit-skills").querySelector(".tk-row"), true, 46);
   }
 
   function renderContact() {
@@ -310,35 +327,37 @@
       return '<div class="tk-row" data-dir="' + (i % 2 ? "rtl" : "ltr") + '"><span class="tk-tag" aria-hidden="true"><i></i>' + (i % 2 ? "Still rolling" : "Live from the set") + "</span>" +
         '<ul class="tk-track">' + set.map(function (t, k) { return card(t, k >= r.length); }).join("") + set.map(function (t) { return card(t, true); }).join("") + "</ul></div>";
     }).join("");
-    [].forEach.call(box.querySelectorAll(".tk-row"), function (row) {
-      var track = row.querySelector(".tk-track"), anim = null, rate = 1, target = 1, raf = 0;
-      var ltr = row.dataset.dir === "ltr";
-      function start() {
-        var dist = track.scrollWidth / 2; if (!dist) return;
-        if (anim) anim.cancel();
-        anim = track.animate(ltr ? [{ transform: "translate3d(-50%,0,0)" }, { transform: "translate3d(0,0,0)" }]
-                                 : [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
-          { duration: dist / 38 * 1000, iterations: Infinity });
-        anim.playbackRate = rate;
-      }
-      // ease to a stop on hover, and back up to speed after
-      function ease() {
-        rate += (target - rate) * 0.12;
-        if (Math.abs(target - rate) < 0.01) rate = target;
-        if (anim) anim.playbackRate = rate;
-        raf = rate !== target ? requestAnimationFrame(ease) : 0;
-      }
-      function to(v) { target = v; if (!raf) raf = requestAnimationFrame(ease); }
-      row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") to(0); });
-      row.addEventListener("pointerleave", function () { to(1); });
-      row.addEventListener("focusin", function () { to(0); });
-      row.addEventListener("focusout", function () { to(1); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-      var w = innerWidth; addEventListener("resize", function () { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; start(); } });
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
-        if (!anim) return; en[0].isIntersecting ? anim.play() : anim.pause();
-      }).observe(row);
-    });
+    [].forEach.call(box.querySelectorAll(".tk-row"), function (row) { ticker(row, row.dataset.dir === "ltr", 38); });
+  }
+
+  // A seamless looping strip: the track holds its items twice and slides by half its width.
+  // It eases to a stop under the mouse, eases back after, and rests while off screen.
+  function ticker(row, ltr, speed) {
+    var track = row.querySelector(".tk-track"), anim = null, rate = 1, target = 1, raf = 0;
+    function start() {
+      var dist = track.scrollWidth / 2; if (!dist) return;
+      if (anim) anim.cancel();
+      anim = track.animate(ltr ? [{ transform: "translate3d(-50%,0,0)" }, { transform: "translate3d(0,0,0)" }]
+                               : [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
+        { duration: dist / speed * 1000, iterations: Infinity });
+      anim.playbackRate = rate;
+    }
+    function ease() {
+      rate += (target - rate) * 0.12;
+      if (Math.abs(target - rate) < 0.01) rate = target;
+      if (anim) anim.playbackRate = rate;
+      raf = rate !== target ? requestAnimationFrame(ease) : 0;
+    }
+    function to(v) { target = v; if (!raf) raf = requestAnimationFrame(ease); }
+    row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") to(0); });
+    row.addEventListener("pointerleave", function () { to(1); });
+    row.addEventListener("focusin", function () { to(0); });
+    row.addEventListener("focusout", function () { to(1); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    var w = innerWidth; addEventListener("resize", function () { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; start(); } });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+      if (!anim) return; en[0].isIntersecting ? anim.play() : anim.pause();
+    }).observe(row);
   }
 
   /* ---------- The Call Sheet (clients) ---------- */

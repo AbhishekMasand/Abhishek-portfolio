@@ -215,12 +215,16 @@ window.CREATIVE_DATA = {
 
   skills: ["Video Editing", "Colour Grading", "Cinematic Storytelling", "Sound Design", "Visual Composition", "Photography", "Videography", "Creative Direction"],
 
-  // Set show: true only for tools you want listed. No skill levels are shown.
+  // The Kit: the tools on the film strip. group is one of Editing, Motion, Colour, Photo, AI.
   tools: [
-    { name: "Adobe Premiere Pro", show: false },
-    { name: "Adobe After Effects", show: false },
-    { name: "Adobe Lightroom", show: false },
-    { name: "Adobe Photoshop", show: false },
-    { name: "DaVinci Resolve", show: false }
+    { name: "Premiere Pro", mono: "Pr", group: "Editing", use: "Editing and storytelling" },
+    { name: "After Effects", mono: "Ae", group: "Motion", use: "Motion graphics and titles" },
+    { name: "DaVinci Resolve", mono: "Dv", group: "Colour", use: "Colour grading" },
+    { name: "CapCut", mono: "Cc", group: "Editing", use: "Quick edits for reels" },
+    { name: "Lightroom", mono: "Lr", group: "Photo", use: "Photo editing" },
+    { name: "Picsart", mono: "Pa", group: "Photo", use: "Photo design" },
+    { name: "Claude", mono: "Cl", group: "AI", use: "Ideas and scripts" },
+    { name: "Gemini", mono: "Gm", group: "AI", use: "AI assistant" },
+    { name: "Higgsfield", mono: "Hf", group: "AI", use: "AI video" }
   ]
 };

@@ -963,3 +963,29 @@ html.motion .hero-banner{animation:heroDrift 6s cubic-bezier(.2,.7,.2,1) both;tr
 .bird{width:48px;height:20px;color:#140b07}
 @keyframes birdFly{0%{transform:translate3d(100vw,0,0) scale(var(--s));opacity:0}6%{opacity:1}80%{opacity:1}100%{transform:translate3d(38vw,-9vh,0) scale(var(--s));opacity:0}}
 @media (max-width:760px){.bird{width:30px;height:12px}@keyframes birdFly{0%{transform:translate3d(100vw,0,0) scale(var(--s));opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(-10vw,-7vh,0) scale(var(--s));opacity:0}}}
+
+/* ---------- The Kit: film strip of tools + skills ticker ---------- */
+.kit-block .kit{width:100vw;margin-left:calc(50% - 50vw)}
+.kit-strip{position:relative;padding:0;margin-top:6px;background:#0f0b09;border-block:1px solid rgba(var(--ink-rgb),.1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.kit-strip::before,.kit-strip::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(243,235,228,.85) 0 2.6px,transparent 3.1px) 0 50%/22px 14px repeat-x;opacity:.22}
+.kit-strip::before{top:4px}.kit-strip::after{bottom:4px}
+.kit-strip .tk-track{padding:26px 0}
+.kit-frame{flex:none;position:relative;display:flex;align-items:center;gap:14px;width:clamp(230px,20vw,280px);margin-right:10px;padding:18px 18px 18px 16px;border-radius:6px;background:linear-gradient(160deg,#211913,#17110d);border:1px solid rgba(243,235,228,.1);color:#f3ebe4;transition:border-color .35s ease,translate .45s cubic-bezier(.2,.8,.2,1)}
+.kit-frame:hover{border-color:color-mix(in srgb,var(--tone) 60%,transparent);translate:0 -3px}
+.kit-mono{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:11px;font:600 1.02rem/1 var(--font);color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,#120d0a);border:1.5px solid color-mix(in srgb,var(--tone) 70%,transparent)}
+.kit-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kit-txt b{font:500 1.06rem/1.2 var(--head)}
+.kit-txt small{font-size:.78rem;color:#b9ada2}
+.kit-grp{position:absolute;right:12px;top:9px;font-size:.62rem;font-weight:600;letter-spacing:.08em;color:color-mix(in srgb,var(--tone) 80%,#fff);opacity:.75}
+.kit-ticker{margin-top:14px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.kit-ticker .tk-track{padding:8px 0;list-style:none}
+.kit-ticker li{flex:none;display:inline-flex;align-items:center;font:500 clamp(1.05rem,1.6vw,1.35rem)/1 var(--head);color:var(--muted);padding-right:clamp(26px,3vw,40px);white-space:nowrap}
+.kit-ticker li::after{content:"";width:7px;height:7px;margin-left:clamp(26px,3vw,40px);border-radius:50%;background:#ec6a2c;opacity:.8}
+.kit-ticker li:nth-child(3n+2)::after{background:#3fb3a5}.kit-ticker li:nth-child(3n)::after{background:#e9b04a}
+.kit-ticker:hover li{color:var(--ink)}
+.kit-static{list-style:none;margin:0 auto;padding:0 var(--pad);max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.kit-static .kit-frame{width:auto;margin:0}
+.kit-static-skills{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.kit-static-skills li{font:500 1.1rem var(--head);color:var(--muted)}
+[data-theme="light"] .kit-strip{background:#1a130f}
+@media (max-width:760px){.kit-frame{width:min(72vw,250px)}}

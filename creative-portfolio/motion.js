@@ -25,7 +25,7 @@
   var isWide = function () { return window.innerWidth > 760; };
 
   /* ---------- 1. Scroll reveals ---------- */
-  var REVEAL = ".head p, .chips, .card, .photo, .clients li, .craft li, .contact-copy > p, .contact-links, .form, .tk-static .tk-card, .own-title, .own-list li, .cc-list li, .cc-usp, .cc-reels-title";
+  var REVEAL = ".head p, .chips, .card, .photo, .clients li, .kit-static li, .contact-copy > p, .contact-links, .form, .tk-static .tk-card, .own-title, .own-list li, .cc-list li, .cc-usp, .cc-reels-title";
   var io = null, lineIo = null;
 
   if (motion && "IntersectionObserver" in window) {
