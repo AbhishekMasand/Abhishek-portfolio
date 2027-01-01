@@ -136,6 +136,8 @@ window.CREATIVE_DATA = {
       videoUrl: "/assets/creative/video-editing/h06.mp4", instagramUrl: "https://www.instagram.com/reel/DQ1Yc4GEoGb/", thumbnail: "/assets/creative/video-editing/h06.jpg", previewUrl: "/assets/creative/video-editing/h06-preview.mp4", software: [], description: "" },
     { id: "ve-h07", tags: ["Cinematic Films"], title: "Toh masla ye hai ki", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
       videoUrl: "/assets/creative/video-editing/h07.mp4", instagramUrl: "https://www.instagram.com/reel/DRW-T6mCG3C/", thumbnail: "/assets/creative/video-editing/h07.jpg", previewUrl: "/assets/creative/video-editing/h07-preview.mp4", framePosition: "48.7%", software: [], description: "" },
+    { id: "ve-h08", tags: ["Reels & Social"], title: "The boys showed up", category: "Video Editing", subcategory: "Horizontal", aspect: "16:9",
+      videoUrl: "/assets/creative/video-editing/h08.mp4", thumbnail: "/assets/creative/video-editing/h08.jpg", previewUrl: "/assets/creative/video-editing/h08-preview.mp4", framePosition: "49%", software: [], description: "" },
     { id: "ve-v01", tags: ["Reels & Social"], title: "Late-night pour", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
       videoUrl: "/assets/creative/video-editing/v01.mp4", instagramUrl: "https://www.instagram.com/reel/DQRPzOpkrOX/", thumbnail: "/assets/creative/video-editing/v01.jpg", previewUrl: "/assets/creative/video-editing/v01-preview.mp4", software: [], description: "" },
     { id: "ve-v02", tags: ["Reels & Social"], title: "The chaotic group trip", category: "Video Editing", subcategory: "Vertical", aspect: "9:16",
