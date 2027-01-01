@@ -634,7 +634,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .stop .pin:hover{transform:none}
 
 /* ---------- Case studies ---------- */
-.cs-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1.15fr 1fr;gap:28px 40px;align-items:center;width:100%;padding:32px 34px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--teal) 7%,var(--surface)));border:1px solid var(--line);border-radius:var(--r-lg);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
+.cs-card{text-decoration:none;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1.15fr 1fr;gap:28px 40px;align-items:center;width:100%;padding:32px 34px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--teal) 7%,var(--surface)));border:1px solid var(--line);border-radius:var(--r-lg);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
 .cs-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--teal) 45%,var(--line));box-shadow:0 26px 50px -30px color-mix(in srgb,var(--teal) 60%,transparent)}
 .cs-card:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 .cs-top{display:flex;flex-direction:column;gap:10px}
@@ -787,7 +787,7 @@ body.cs-lock{overflow:hidden}
       <h2 id="cs-title">Case studies</h2>
       <p>The full story behind the numbers: what I ran, what worked and how I improved it.</p>
     </div>
-    <button class="cs-card" type="button" id="cs-open-meta" aria-haspopup="dialog" aria-controls="cs-meta">
+    <a class="cs-card" href="case-studies/meta-ads/">
       <span class="cs-top">
         <span class="cs-kicker">Meta Ads · Performance marketing</span>
         <span class="cs-title">Selling premium book collections with Meta Ads</span>
@@ -800,7 +800,7 @@ body.cs-lock{overflow:hidden}
         <span><b>573</b>leads at $1.64</span>
       </span>
       <span class="cs-go">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </button>
+    </a>
   </section>
 
   <section class="block" id="about" aria-labelledby="about-title">
@@ -996,69 +996,6 @@ body.cs-lock{overflow:hidden}
   <a href="#top">Back to top</a>
 </footer>
 
-<dialog class="cs-dialog" id="cs-meta" aria-labelledby="csd-title">
-  <div class="csd">
-    <button class="csd-x" type="button" aria-label="Close case study" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="csd-head">
-      <p class="cs-kicker">Case study · Rare Biblio · Performance marketing</p>
-      <h2 id="csd-title">Meta Ads for premium book collections</h2>
-      <p class="csd-lead">Selling premium leather-bound book collections through the website, and testing lead generation for new products.</p>
-    </header>
-
-    <ul class="csd-stats">
-      <li><b>$12,736</b><span>Total Meta spend across 36 ads</span></li>
-      <li><b>~4.0x</b><span>Blended ROAS on sales campaigns</span></li>
-      <li><b>126</b><span>Website purchases, $41,275 conversion value</span></li>
-      <li><b>~$83</b><span>Cost per purchase</span></li>
-      <li><b>573</b><span>Leads at $1.64 each (Bible edition)</span></li>
-      <li><b>~810K</b><span>Impressions, on $70 to $100 a day</span></li>
-    </ul>
-
-    <div class="csd-body">
-      <h3>What I ran</h3>
-      <p>Sales ads for nine collections: Harry Potter, Lord of the Rings, The Hobbit, Dark Tower, Stephen King, East of Eden, Narnia, Wheel of Time and a Bible edition. Within Harry Potter I built separate creatives by house (multicolor, Gryffindor, Ravenclaw, Slytherin) and added a retargeting ad. I also ran lead-generation ads for the Bible edition.</p>
-
-      <h3>Strongest collections</h3>
-      <div class="csd-table"><table>
-        <thead><tr><th scope="col">Collection</th><th scope="col">Spend</th><th scope="col">Purchases</th><th scope="col">Conversion value</th><th scope="col">ROAS</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Dark Tower</th><td>$1,261</td><td>10</td><td>$6,016</td><td><b>4.8x</b></td></tr>
-          <tr><th scope="row">Harry Potter</th><td>$6,260</td><td>62</td><td>$27,070</td><td><b>4.3x</b></td></tr>
-          <tr><th scope="row">Stephen King</th><td>$738</td><td>7</td><td>$2,522</td><td><b>3.4x</b></td></tr>
-        </tbody>
-      </table></div>
-
-      <h3>What worked</h3>
-      <ul class="csd-list">
-        <li><b>Harry Potter multicolor creative.</b> The best ad spent $1,956 for 20 purchases and a 6.1x ROAS, with a 4.5% CTR and above-average quality and engagement rankings. A second multicolor ad reached 10.7x ROAS on $276.</li>
-        <li><b>Dark Tower.</b> 4.8x ROAS on $1,261, with a 5.6% CTR, the highest among the campaigns that spent over $1,000.</li>
-        <li><b>Retargeting.</b> The Harry Potter retargeting ad returned 3.7x ROAS at about $49 per purchase (4 purchases on $198).</li>
-        <li><b>Bible lead ads.</b> Five ads produced 573 leads at $1.33 to $1.78 each.</li>
-        <li><b>Email nurturing.</b> About 12% of leads converted after regular email campaigns and personalised follow-ups.</li>
-      </ul>
-
-      <h3>How I improved conversions</h3>
-      <ol class="csd-steps">
-        <li><b>New Gryffindor creative.</b> The first Gryffindor ad returned 3.0x ROAS. A new creative for the same house returned 4.7x on $1,344 (11 purchases), a 57% improvement.</li>
-        <li><b>Special-edition creative for Lord of the Rings.</b> The grey special-edition ad returned 3.6x ROAS at about $14 per purchase (9 purchases on $124).</li>
-        <li><b>Retargeting.</b> Added a retargeting ad to bring back visitors who had already viewed the Harry Potter collection.</li>
-        <li><b>Dedicated landing page.</b> Built a landing page for the Harry Potter Special 7-Volume Edition so ad traffic reached one focused page, and audited its structure for conversion.</li>
-        <li><b>Lead generation for the Bible edition.</b> Ran Meta lead ads alongside sales ads, building a pool of 573 prospects at $1.64 average cost per lead.</li>
-        <li><b>Email nurturing and follow-up.</b> Nurtured leads with regular email campaigns and personalised emails, and about 12% of them converted.</li>
-      </ol>
-
-      <h3>How I used AI</h3>
-      <ul class="csd-list">
-        <li><b>Ad visuals.</b> Generated creatives with ChatGPT and professional graphic design tools, stating the exact book colour in every prompt so the images matched the real product instead of the model’s default.</li>
-        <li><b>Ad copy.</b> Iterated on-image copy with AI and settled on short two-line hooks instead of paragraphs, built around tension rather than warm sentiment.</li>
-        <li><b>Creative audits.</b> Gave an AI assistant the Meta ad exports and carousel creatives for a nine-phase audit, then turned the result into a production brief that designers and the marketing team could act on without another strategy meeting.</li>
-        <li><b>Landing page review.</b> Used AI to review the landing page structure for conversion and UX before sending traffic to it.</li>
-      </ul>
-
-      <p class="csd-note">Figures come from Meta Ads Manager with a 7-day click, 1-day view or engaged-view attribution window. ROAS is Meta-reported conversion value over spend, in USD. Totals cover all 36 ads in the period, including those now switched off.</p>
-    </div>
-  </div>
-</dialog>
 <script>
 (function(){
   var top=document.getElementById('top'),btn=document.getElementById('menu-btn'),nav=document.getElementById('mnav');
@@ -1378,16 +1315,6 @@ body.cs-lock{overflow:hidden}
   }
   if(!('IntersectionObserver' in window)){run();return}
   var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(sec);
-})();
-</script>
-<script>
-/* Case study overlay */
-(function(){
-  var d=document.getElementById('cs-meta'),open=document.getElementById('cs-open-meta');
-  if(!d||!open)return;
-  open.addEventListener('click',function(){ if(d.showModal){d.showModal();}else{d.setAttribute('open','');} document.body.classList.add('cs-lock'); d.querySelector('.csd').scrollTop=0; });
-  d.addEventListener('close',function(){ document.body.classList.remove('cs-lock'); open.focus(); });
-  d.addEventListener('click',function(e){ if(e.target===d||e.target.closest('[data-close]')) d.close(); });
 })();
 </script>
 </body>
